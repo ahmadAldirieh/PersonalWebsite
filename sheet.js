@@ -72,21 +72,27 @@
 
   function netOn(net) {
     if (!S.bat) return false;
-    if (net === 'bat' || net.indexOf('bus') === 0) return true;
+    if (net === 'bat' || net.indexOf('bus') === 0 || net.charAt(0) === 'r') return true;
     if (net.indexOf('b1') === 0) return S.sw1;
     if (net.indexOf('b2') === 0) return S.sw2;
     if (net.indexOf('b3') === 0) return S.sw3;
     if (net.indexOf('b4') === 0) return S.sw4;
     return false;
   }
+  // C1 only passes current while it charges — that is what a capacitor does
+  function capCharging() { return S.bat && S.sw2 && vc < VC_FINAL - 0.08; }
+
   function netCarries(net) {
     if (!netOn(net)) return false;
     switch (net) {
-      case 'bat': case 'bus0': return total() > 0;
-      case 'bus1': return iBranch(2) + iBranch(3) + iBranch(4) > 0;
+      case 'bat': case 'bus0': case 'r0': return total() > 0;
+      case 'bus1': case 'r1': return iBranch(2) + iBranch(3) + iBranch(4) > 0;
+      case 'r2': return iBranch(2) + iBranch(3) + iBranch(4) > 0;
+      case 'r3': return iBranch(3) + iBranch(4) > 0;
       case 'bus2': return iBranch(3) + iBranch(4) > 0;
-      case 'bus3': return iBranch(4) > 0;
-      case 'b2c': return false;
+      case 'r4': return iBranch(3) + iBranch(4) > 0;
+      case 'bus3': case 'r5': return iBranch(4) > 0;
+      case 'b2c': return capCharging();
       default: return true;
     }
   }
@@ -171,6 +177,8 @@
       ' ' + cam.w.toFixed(1) + ' ' + h.toFixed(1));
   }
 
+  var wasCharging = false;
+
   function frame(ts) {
     if (!last) last = ts;
     var dt = Math.min(0.1, (ts - last) / 1000); last = ts;
@@ -180,6 +188,9 @@
       $('i2v').textContent = vc.toFixed(1) + ' V';
       $('i2bar').style.width = Math.min(100, (vc / VC_FINAL) * 100).toFixed(1) + '%';
     }
+    // stop the dots in the C1 leg the moment it finishes charging
+    var charging = capCharging();
+    if (charging !== wasCharging) { wasCharging = charging; render(); }
     if (!manual) {
       var k = reduce.matches ? 1 : 0.085;
       cam.x += (tgt.x - cam.x) * k; cam.y += (tgt.y - cam.y) * k; cam.w += (tgt.w - cam.w) * k;
@@ -244,11 +255,23 @@
     focusOn(); render();
   }
 
+  // Nothing opens until the joint is soldered — point at it instead.
+  function promptSolder() {
+    waitingFor = null;
+    setWide(true);
+    manual = false;
+    tgt.x = 300; tgt.y = 430; tgt.w = 640;
+    $('coTitle').textContent = 'Solder the joint';
+    $('coText').textContent = 'Drag a wire between the two terminals at V1 to close the circuit.';
+    $('callout').hidden = false;
+    render();
+  }
+
   // Ask for the switch instead of jumping: collapse, zoom in, prompt.
   function promptFor(sec) {
     var id = 'sw' + sec;
-    if (!S.bat || !$(id)) { openSection(sec); return; }
-    if (S[id]) { openSection(sec); return; }
+    if (!S.bat) { promptSolder(); return; }
+    if (!$(id) || S[id]) { openSection(sec); return; }
     waitingFor = id;
     setWide(true);
     focusSwitch(id);
@@ -258,6 +281,7 @@
 
   function step(dir) {
     if (dir > 0) {
+      if (!S.bat) { promptSolder(); return; }
       if (section >= 4) return;
       promptFor(section + 1);
     } else {
@@ -391,6 +415,17 @@
   });
   $('home').addEventListener('click', function (e) { e.preventDefault(); openSection(0); });
   window.addEventListener('resize', function () { if (!manual) focusOn(); });
+
+  // Coming back from a project page: #projects etc. reopens that section.
+  var HASH = { '#about': 1, '#experience': 2, '#projects': 3, '#contact': 4 };
+  var want = HASH[location.hash];
+  if (want) {
+    S.bat = true;
+    for (var i = 1; i <= want; i++) { if ($('sw' + i)) S['sw' + i] = true; }
+    if (want >= 2) { t2 = 0; vc = 0; }
+    section = want;
+    cam.x = FOCUS[want].x; cam.y = FOCUS[want].y; cam.w = FOCUS[want].w;
+  }
 
   focusOn(); render(); requestAnimationFrame(frame);
 })();

@@ -54,7 +54,10 @@ a{color:inherit;text-decoration:none;}
 .canvas{position:absolute;inset:0;left:var(--split);
   transition:left 0.62s var(--ease);}
 .stage.wide{--split:0%;}
-#sheet{position:absolute;inset:0;width:100%;height:100%;cursor:grab;touch-action:none;}
+/* the drawing is for dragging, not for selecting text */
+#sheet{position:absolute;inset:0;width:100%;height:100%;cursor:grab;touch-action:none;
+  -webkit-user-select:none;user-select:none;}
+#sheet text{-webkit-user-select:none;user-select:none;}
 #sheet.drag{cursor:grabbing;}
 #sheet.solder{cursor:none;}
 .bgfill{opacity:0.9;}

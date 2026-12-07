@@ -68,9 +68,16 @@ body{background:var(--bg);color:var(--fg);font-family:var(--ff-body);font-weight
 *::-webkit-scrollbar-thumb{background:var(--border2);border:2px solid var(--bg);}
 *::-webkit-scrollbar-thumb:hover{background:var(--accent);}
 
-/* ── NAV ── */
-.nav{position:fixed;top:0;left:0;right:0;z-index:200;background:var(--bg);border-bottom:1px solid var(--border2);transition:background 0.3s;}
-.nav-inner{max-width:1200px;margin:0 auto;padding:0 2rem;height:56px;display:flex;align-items:center;justify-content:space-between;}
+/* ── NAV ── matches the schematic front page */
+.nav{position:fixed;top:0;left:0;right:0;z-index:200;border-bottom:none;
+  background:linear-gradient(to bottom,var(--bg) 60%,transparent);transition:background 0.3s;}
+.nav-inner{max-width:none;margin:0;padding:0 1.3rem;height:54px;display:flex;align-items:center;
+  gap:1.4rem;justify-content:flex-start;}
+.nav-inner .nav-right{margin-left:auto;}
+.nav-links{gap:1.1rem !important;}
+.nl{font-size:0.64rem !important;letter-spacing:0.1em !important;padding:4px 0;
+  border-bottom:1px solid transparent;transition:color 0.2s,border-color 0.2s;}
+.nl:hover,.nl.active{color:var(--accent) !important;border-color:var(--accent);}
 .logo{font-family:var(--ff-mono);font-size:0.95rem;font-weight:500;color:var(--accent);letter-spacing:0.14em;display:flex;align-items:center;gap:7px;}.logo-plain{font-family:var(--ff-mono);font-size:0.95rem;font-weight:500;color:var(--accent);letter-spacing:0.14em;}
 
 .nav-links{display:flex;gap:2rem;}

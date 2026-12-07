@@ -53,39 +53,47 @@
         <g id="wires">
           <path class="w fwd" data-net="bat" d="M180 240 V380"/>
           <path class="w fwd" data-net="bat" d="M180 440 V600"/>
-          <path class="w fwd" data-net="bat" d="M180 700 V980"/>
+          <path class="w fwd" data-net="bat" d="M180 700 V1040"/>
 
           <path class="w" data-net="bus0" d="M180 240 H620"/>
           <path class="w" data-net="bus1" d="M620 240 H1000"/>
           <path class="w" data-net="bus2" d="M1000 240 H1420"/>
           <path class="w" data-net="bus3" d="M1420 240 H1950"/>
 
+          <!-- single return rail back to the one ground at V1 -->
+          <path class="w fwd" data-net="r0" d="M180 1040 H620"/>
+          <path class="w fwd" data-net="r1" d="M620 1040 H1000"/>
+          <path class="w fwd" data-net="r2" d="M1000 1040 H1120"/>
+          <path class="w fwd" data-net="r3" d="M1120 1040 H1250"/>
+          <path class="w fwd" data-net="r4" d="M1250 1040 H1880"/>
+          <path class="w fwd" data-net="r5" d="M1880 1040 H1950"/>
+
           <path class="w" data-net="b1" d="M620 240 V330"/>
           <path class="w" data-net="b1" d="M620 410 V500"/>
           <path class="w" data-net="b1a" d="M620 500 H520 V560 L520 576 L496 590 L544 618 L496 646 L544 674 L496 702 L520 716 L520 760 V820 H620"/>
           <path class="w" data-net="b1b" d="M620 500 H720 V560 L720 576 L696 590 L744 618 L696 646 L744 674 L696 702 L720 716 L720 760 V820 H620"/>
-          <path class="w" data-net="b1" d="M620 820 V980"/>
+          <path class="w" data-net="b1" d="M620 820 V1040"/>
 
           <path class="w" data-net="b2" d="M1000 240 V330"/>
           <path class="w" data-net="b2" d="M1000 410 V520 L1000 536 L976 550 L1024 578 L976 606 L1024 634 L976 662 L1000 676 L1000 700 V720"/>
-          <path class="w" data-net="b2r" d="M1000 720 V760 L1000 776 L976 790 L1024 818 L976 846 L1024 874 L976 902 L1000 916 L1000 940 V980"/>
-          <path class="w nf" data-net="b2c" d="M1000 720 H1120 V836"/>
-          <path class="w nf" data-net="b2c" d="M1120 880 V980"/>
+          <path class="w" data-net="b2r" d="M1000 720 V760 L1000 776 L976 790 L1024 818 L976 846 L1024 874 L976 902 L1000 916 L1000 940 V1040"/>
+          <path class="w" data-net="b2c" d="M1000 720 H1120 V836"/>
+          <path class="w" data-net="b2c" d="M1120 880 V1040"/>
 
           <!-- branch 3 — fixed divider into a non-inverting amp, output facing down -->
           <path class="w" data-net="b3" d="M1420 240 V330"/>
           <path class="w" data-net="b3" d="M1420 410 V450 H1250 V500"/>
           <path class="w" data-net="b3d" d="M1250 500 L1250 516 L1226 530 L1274 558 L1226 586 L1274 614 L1226 642 L1250 656 L1250 700"/>
-          <path class="w" data-net="b3d" d="M1250 700 V740 L1250 756 L1226 770 L1274 798 L1226 826 L1274 854 L1226 882 L1250 896 L1250 940 V980"/>
+          <path class="w" data-net="b3d" d="M1250 700 V740 L1250 756 L1226 770 L1274 798 L1226 826 L1274 854 L1226 882 L1250 896 L1250 940 V1040"/>
           <path class="w nf" data-net="b3in" d="M1250 700 H1300 V500 H1380 V560"/>
-          <path class="w nf" data-net="b3n" d="M1500 560 V500"/>
-          <path class="w nf" data-net="b3g" d="M1500 500 H1660 V540 L1660 556 L1636 570 L1684 598 L1636 626 L1684 654 L1636 682 L1660 696 L1660 730"/>
-          <path class="w nf" data-net="b3f" d="M1500 500 V420 H1840 V520 L1840 536 L1816 550 L1864 578 L1816 606 L1864 634 L1816 662 L1840 676 L1840 720 V900 H1440"/>
-          <path class="w nf" data-net="b3o" d="M1440 720 V900"/>
+          <path class="w" data-net="b3n" d="M1500 560 V500"/>
+          <path class="w" data-net="b3f" d="M1500 500 H1640 V576 L1616 590 L1664 618 L1616 646 L1664 674 L1616 702 L1640 716 V900 H1440"/>
+          <path class="w" data-net="b3g" d="M1500 500 V460 H1880 V556 L1856 570 L1904 598 L1856 626 L1904 654 L1856 682 L1880 696 V1040"/>
+          <path class="w" data-net="b3o" d="M1440 720 V900"/>
 
           <path class="w" data-net="b4" d="M1950 240 V330"/>
           <path class="w" data-net="b4" d="M1950 410 V520 L1950 536 L1926 550 L1974 578 L1926 606 L1974 634 L1926 662 L1950 676 L1950 720 V800"/>
-          <path class="w" data-net="b4" d="M1950 888 V980"/>
+          <path class="w" data-net="b4" d="M1950 888 V1040"/>
         </g>
 
         <g id="hot"></g>
@@ -108,7 +116,7 @@
           <g class="part" data-sec="1">
             <text class="ref" x="458" y="636">R1</text><text class="val" x="458" y="662">10k</text>
             <text class="ref" x="778" y="636">R2</text><text class="val" x="778" y="662">10k</text>
-            <text class="nm" x="620" y="1070">ABOUT</text>
+            <text class="nm" x="620" y="190">ABOUT</text>
           </g>
 
           <g class="part" data-sec="2">
@@ -117,7 +125,7 @@
             <rect class="mask" x="1062" y="828" width="116" height="60"/>
             <path d="M1064 836 H1176 M1064 880 H1176"/>
             <text class="ref" x="1194" y="850">C1</text><text class="val" x="1194" y="876">470 µF</text>
-            <text class="nm" x="1000" y="1070">EXPERIENCE</text>
+            <text class="nm" x="1000" y="190">EXPERIENCE</text>
           </g>
 
           <g class="part" data-sec="3">
@@ -130,12 +138,11 @@
             <text class="ref" x="1440" y="536" text-anchor="middle">U1</text>
             <text class="val" x="1322" y="494" text-anchor="end">Vin</text>
             <text class="val" x="1412" y="876" text-anchor="end">Vout</text>
-            <text class="ref" x="1706" y="606">Rg</text><text class="val" x="1706" y="632">10k</text>
-            <text class="ref" x="1886" y="606">Rf</text><text class="val" x="1886" y="632">20k</text>
+            <text class="ref" x="1686" y="606">Rf</text><text class="val" x="1686" y="632">20k</text>
+            <text class="ref" x="1926" y="606">Rg</text><text class="val" x="1926" y="632">10k</text>
             <circle class="jdot" cx="1250" cy="700" r="8"/>
             <circle class="jdot" cx="1500" cy="500" r="8"/>
-            <text class="nm" x="1500" y="1070">PROJECTS</text>
-            <text class="note" x="1500" y="1104">supply rails omitted</text>
+            <text class="nm" x="1420" y="190">PROJECTS</text>
           </g>
 
           <g class="part led" id="led" data-sec="4">
@@ -148,17 +155,17 @@
               <path class="beam" d="M2016 806 l30 -26 M2016 846 l30 -26 M2016 886 l30 -26"/>
             </g>
             <text class="ref" x="2064" y="890">D1</text>
-            <text class="nm" x="1950" y="1070">CONTACT</text>
+            <text class="nm" x="1950" y="190">CONTACT</text>
           </g>
 
+          <g class="part" data-sec="0"><text class="nm" x="180" y="190">SOURCE</text></g>
+
+          <!-- one ground for the whole drawing, at V1 -->
           <g class="gnds">
-            <g class="gnd" data-net="bat"><path d="M144 980 H216 M158 1002 H202 M172 1024 H188"/></g>
-            <g class="gnd" data-net="b1"><path d="M584 980 H656 M598 1002 H642 M612 1024 H628"/></g>
-            <g class="gnd" data-net="b2r"><path d="M964 980 H1036 M978 1002 H1022 M992 1024 H1008"/></g>
-            <g class="gnd" data-net="b2c"><path d="M1084 980 H1156 M1098 1002 H1142 M1112 1024 H1128"/></g>
-            <g class="gnd" data-net="b3d"><path d="M1214 980 H1286 M1228 1002 H1272 M1242 1024 H1258"/></g>
-            <g class="gnd" data-net="b3g"><path d="M1624 730 H1696 M1638 752 H1682 M1652 774 H1668"/></g>
-            <g class="gnd" data-net="b4"><path d="M1914 980 H1986 M1928 1002 H1972 M1942 1024 H1958"/></g>
+            <g class="gnd" data-net="bat">
+              <path d="M180 1040 V1082 M144 1082 H216 M158 1104 H202 M172 1126 H188"/>
+              <text class="ref" x="236" y="1098">GND</text>
+            </g>
           </g>
 
           <g class="juncs">
@@ -168,6 +175,11 @@
             <circle class="jdot" cx="620" cy="500" r="8"/>
             <circle class="jdot" cx="620" cy="820" r="8"/>
             <circle class="jdot" cx="1000" cy="720" r="8"/>
+            <circle class="jdot" cx="620" cy="1040" r="8"/>
+            <circle class="jdot" cx="1000" cy="1040" r="8"/>
+            <circle class="jdot" cx="1120" cy="1040" r="8"/>
+            <circle class="jdot" cx="1250" cy="1040" r="8"/>
+            <circle class="jdot" cx="1880" cy="1040" r="8"/>
           </g>
         </g>
 
@@ -284,18 +296,6 @@
             <div class="sk-row">
               <span class="sk-l">Software</span>
               <div class="pills"><b>C++</b><b>Python</b><b>Verilog</b><b>JavaScript</b><b>pandas</b><b>Machine learning</b><b>Git</b></div>
-            </div>
-            <div class="sk-row">
-              <span class="sk-l">Education</span>
-              <div class="plain">BASc Electrical Engineering, University of Waterloo · 2025–2030 · 84.2% average<br>Digital Circuits &amp; Systems · Electricity &amp; Magnetism · Linear Circuits</div>
-            </div>
-            <div class="sk-row">
-              <span class="sk-l">Certifications</span>
-              <div class="plain">EPLAN Essential Training · EPLAN Advanced Applications Training</div>
-            </div>
-            <div class="sk-row">
-              <span class="sk-l">Awards</span>
-              <div class="plain">UWaterloo President's Scholarship · Faculty of Engineering Entrance Scholarship</div>
             </div>
           </div>
         </div>
