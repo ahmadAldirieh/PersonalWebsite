@@ -10,28 +10,28 @@ img,video{display:block;max-width:100%;height:auto}
 }
 
 [data-theme="dark"]{
-  --bg:#060809;
-  --bg1:#0a0e12;
-  --bg2:#0f1419;
-  --bg3:#141c23;
-  --border:rgba(0,220,180,0.1);
-  --border2:rgba(0,220,180,0.22);
-  --fg:#c8ddd5;
-  --fg2:#5a7a6e;
-  --fg3:#2a3e36;
-  --accent:#00dcb4;
-  --accent2:#00ff88;
-  --accent-bg:rgba(0,220,180,0.07);
-  --accent-fg:#00dcb4;
-  --tag-bg:rgba(0,220,180,0.05);
-  --tag-fg:#5a7a6e;
-  --card:#0a0e12;
-  --trace:rgba(0,220,180,0.3);
-  --trace-dim:rgba(0,220,180,0.12);
-  --badge-video-bg:rgba(0,220,180,0.18);
-  --badge-video-fg:#00dcb4;
-  --badge-gh-bg:rgba(0,220,180,0.14);
-  --badge-gh-fg:#00dcb4;
+  --bg:#050a08;
+  --bg1:#07100c;
+  --bg2:#0a1611;
+  --bg3:#0f1f18;
+  --border:rgba(0,255,136,0.14);
+  --border2:rgba(0,255,136,0.28);
+  --fg:#d2ffe9;
+  --fg2:#6cbb96;
+  --fg3:#35705a;
+  --accent:#00ff88;
+  --accent2:#9dffcf;
+  --accent-bg:rgba(0,255,136,0.07);
+  --accent-fg:#00ff88;
+  --tag-bg:rgba(0,255,136,0.05);
+  --tag-fg:#6cbb96;
+  --card:#07100c;
+  --trace:rgba(0,255,136,0.3);
+  --trace-dim:rgba(0,255,136,0.12);
+  --badge-video-bg:rgba(0,255,136,0.18);
+  --badge-video-fg:#00ff88;
+  --badge-gh-bg:rgba(0,255,136,0.14);
+  --badge-gh-fg:#00ff88;
 }
 [data-theme="light"]{
   --bg:#f2f5f0;
@@ -61,6 +61,12 @@ img,video{display:block;max-width:100%;height:auto}
 body{background:var(--bg);color:var(--fg);font-family:var(--ff-body);font-weight:300;line-height:1.7;overflow-x:hidden;transition:background 0.3s,color 0.3s;}
 /* Dark only — the light palette was dropped, so the toggle has nothing to do. */
 .theme-btn{display:none !important;}
+/* match the schematic's green scrollbars */
+*{scrollbar-width:thin;scrollbar-color:var(--border2) transparent;}
+*::-webkit-scrollbar{width:9px;height:9px;}
+*::-webkit-scrollbar-track{background:transparent;}
+*::-webkit-scrollbar-thumb{background:var(--border2);border:2px solid var(--bg);}
+*::-webkit-scrollbar-thumb:hover{background:var(--accent);}
 
 /* ── NAV ── */
 .nav{position:fixed;top:0;left:0;right:0;z-index:200;background:var(--bg);border-bottom:1px solid var(--border2);transition:background 0.3s;}

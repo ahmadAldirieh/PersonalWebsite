@@ -4,6 +4,7 @@
   var $ = function (id) { return document.getElementById(id); };
   var NS = 'http://www.w3.org/2000/svg';
   var svg = $('sheet'), wiresG = $('wires'), hotG = $('hot'), flowG = $('flow');
+  var stage = $('stage'), canvas = $('canvas');
   if (!svg || !wiresG) return;
 
   var sheets = [].slice.call(document.querySelectorAll('.sh'));
@@ -11,60 +12,59 @@
   var gnds = [].slice.call(document.querySelectorAll('.gnd'));
   var switches = [].slice.call(document.querySelectorAll('.sw'));
   var blks = [].slice.call(document.querySelectorAll('.in-blk'));
-  var battery = $('battery'), pot = $('pot'), iron = $('iron'), rubber = $('rubber');
+  var battery = $('battery'), iron = $('iron'), rubber = $('rubber');
 
-  var VW = 2000, VH = 1200, ASPECT = VW / VH;
+  var VW = 2000, VH = 1200;
   var V = 24;
   var RPAR = 5000;
   var R4 = 2000, R6 = 2000, C1 = 470e-6;
-  var RPOT = 10000, RF = 20000, RG = 10000;
+  var R5 = 18000, R7 = 2000;             // fixed input divider
+  var RF = 20000, RG = 10000;
   var R3 = 330, VF = 2.0;
-  var GAIN = 1 + RF / RG;
-  var VSAT = V - 2;
+  var GAIN = 1 + RF / RG;                 // ×3
+  var VIN = V * R7 / (R5 + R7);           // 2.40 V
+  var VOUT = Math.min(VIN * GAIN, V - 2); // 7.20 V
   var TAU = (R4 * R6 / (R4 + R6)) * C1;
   var VC_FINAL = V * R6 / (R4 + R6);
 
   var S = { bat: false, sw1: false, sw2: false, sw3: false, sw4: false };
   var section = 0, vc = 0, t2 = 0, last = 0;
+  var waitingFor = null;                  // switch id the visitor must throw
   var reduce = matchMedia('(prefers-reduced-motion: reduce)');
   var narrow = matchMedia('(max-width:900px)');
 
   var TITLES = ['source', 'about branch', 'experience branch', 'projects branch', 'contact branch'];
+  var NAMES = ['Source', 'About', 'Experience', 'Projects', 'Contact'];
   var FOCUS = [
-    { x: 340,  y: 620, w: 1050 },
-    { x: 650,  y: 620, w: 1050 },
-    { x: 1040, y: 620, w: 1100 },
-    { x: 1480, y: 660, w: 1300 },
-    { x: 1830, y: 620, w: 1050 }
+    { x: 340,  y: 620, w: 1100 },
+    { x: 650,  y: 620, w: 1100 },
+    { x: 1040, y: 620, w: 1150 },
+    { x: 1530, y: 650, w: 1500 },
+    { x: 1930, y: 620, w: 1100 }
   ];
-  var WIDE = { x: 1000, y: 640, w: 2250 };
+  var SWPOS = { sw1: { x: 620, y: 420 }, sw2: { x: 1000, y: 420 },
+                sw3: { x: 1420, y: 420 }, sw4: { x: 1950, y: 420 } };
+  var WIDE = { x: 1060, y: 640, w: 2350 };
 
-  // ── hot + electron layers ──
+  // ── layers ──
   var hot = [], flow = [];
   [].slice.call(wiresG.querySelectorAll('.w')).forEach(function (w) {
-    var net = w.getAttribute('data-net');
-    var fwd = w.classList.contains('fwd');
+    var net = w.getAttribute('data-net'), fwd = w.classList.contains('fwd');
     var h = w.cloneNode(false); h.setAttribute('class', 'hw'); h.dataset.net = net;
     hotG.appendChild(h); hot.push(h);
     if (!w.classList.contains('nf')) {
       var f = w.cloneNode(false);
       f.setAttribute('class', 'fl' + (fwd ? ' fwd' : ''));
-      f.dataset.net = net;
-      flowG.appendChild(f); flow.push(f);
+      f.dataset.net = net; flowG.appendChild(f); flow.push(f);
     }
   });
 
   // ── circuit ──
-  function potFrac() { return pot ? pot.value / 100 : 0.22; }
-  function vin() { return V * potFrac(); }
-  function vout() { return Math.min(vin() * GAIN, VSAT); }
-  function clipped() { return vin() * GAIN > VSAT + 0.001; }
-
   function iBranch(n) {
     if (!S.bat) return 0;
     if (n === 1) return S.sw1 ? V / RPAR : 0;
     if (n === 2) return S.sw2 ? V / (R4 + R6) : 0;
-    if (n === 3) return S.sw3 ? V / RPOT + vout() / (RF + RG) : 0;
+    if (n === 3) return S.sw3 ? V / (R5 + R7) + VOUT / (RF + RG) : 0;
     if (n === 4) return S.sw4 ? (V - VF) / R3 : 0;
     return 0;
   }
@@ -87,11 +87,9 @@
       case 'bus2': return iBranch(3) + iBranch(4) > 0;
       case 'bus3': return iBranch(4) > 0;
       case 'b2c': return false;
-      case 'b3w': return false;
       default: return true;
     }
   }
-
   function fmtA(a) {
     var mA = a * 1000;
     if (mA >= 10) return Math.round(mA) + ' mA';
@@ -110,13 +108,13 @@
     battery.classList.toggle('on', S.bat);
     switches.forEach(function (sw) {
       sw.classList.toggle('closed', !!S[sw.id]);
+      sw.classList.toggle('armed', sw.id === waitingFor);
       sw.setAttribute('aria-checked', S[sw.id] ? 'true' : 'false');
     });
 
     $('pwr').textContent = S.bat ? '● BUS LIVE · 24 V' : '● BUS DEAD';
     $('pwr').classList.toggle('live', S.bat);
 
-    // instruments: only the section being read
     blks.forEach(function (b) { b.classList.toggle('on', +b.dataset.sec === section); });
     $('inTitle').textContent = TITLES[section];
     $('inBus').textContent = (S.bat ? V : 0).toFixed(1) + ' V';
@@ -128,10 +126,9 @@
     $('i2i').textContent = on[2] ? fmtA(iBranch(2)) : 'branch open';
     $('i2v').textContent = vc.toFixed(1) + ' V';
     $('i2bar').style.width = Math.min(100, (vc / VC_FINAL) * 100).toFixed(1) + '%';
-    $('i3in').textContent = on[3] ? vin().toFixed(2) + ' V' : 'branch open';
-    $('i3out').textContent = on[3] ? vout().toFixed(2) + ' V' : '—';
+    $('i3in').textContent = on[3] ? VIN.toFixed(2) + ' V' : 'branch open';
+    $('i3out').textContent = on[3] ? VOUT.toFixed(2) + ' V' : '—';
     $('i3g').textContent = '×' + GAIN.toFixed(1);
-    $('i3clip').hidden = !(on[3] && clipped());
     $('i4i').textContent = on[4] ? fmtA(iBranch(4)) : 'branch open';
     $('i4r').textContent = on[4] ? (V - VF).toFixed(1) + ' V' : '—';
 
@@ -143,24 +140,9 @@
     var cue = $('cue');
     if (cue) {
       cue.innerHTML = S.bat
-        ? 'Bus live at 24&nbsp;V. Step through with the buttons below, or throw a switch on the drawing.'
+        ? 'Bus live at 24&nbsp;V. Throw a switch on the drawing to feed a branch.'
         : 'Drag a wire across the gap at <b>V1</b> to solder the joint and energize the bus.';
     }
-    switches.forEach(function (s) { s.classList.remove('armed'); });
-    if (S.bat) {
-      var nxt = 'sw' + (section + 1);
-      if (section < 4 && $(nxt) && !S[nxt]) $(nxt).classList.add('armed');
-    }
-  }
-
-  // ── pot wiper ──
-  function moveWiper() {
-    var y = Math.round(536 + (1 - potFrac()) * 140);
-    var w = $('wiper'), a = $('warr');
-    if (w) w.setAttribute('d', 'M1292 ' + y + ' H1350 V600 H1460');
-    if (a) a.setAttribute('d', 'M1316 ' + y + ' L1292 ' + (y - 12) + ' L1292 ' + (y + 12) + ' Z');
-    var hw = hotG.querySelector('[data-net="b3w"]');
-    if (hw && w) hw.setAttribute('d', w.getAttribute('d'));
   }
 
   // ── camera ──
@@ -168,15 +150,23 @@
   var tgt = { x: WIDE.x, y: WIDE.y, w: WIDE.w };
   var manual = false;
 
+  function aspect() {
+    var r = canvas.getBoundingClientRect();
+    return (r.width && r.height) ? r.width / r.height : VW / VH;
+  }
   function focusOn() {
     manual = false;
     var f = S.bat ? FOCUS[section] : WIDE;
-    tgt.x = f.x; tgt.y = f.y;
-    tgt.w = narrow.matches ? f.w * 1.6 : f.w;
+    tgt.x = f.x; tgt.y = f.y; tgt.w = f.w;
+  }
+  function focusSwitch(id) {
+    manual = false;
+    var p = SWPOS[id]; if (!p) return;
+    tgt.x = p.x; tgt.y = p.y; tgt.w = 620;
   }
   function fit() { manual = false; tgt.x = WIDE.x; tgt.y = WIDE.y; tgt.w = WIDE.w; }
   function apply() {
-    var h = cam.w / ASPECT;
+    var h = cam.w / aspect();
     svg.setAttribute('viewBox', (cam.x - cam.w / 2).toFixed(1) + ' ' + (cam.y - h / 2).toFixed(1) +
       ' ' + cam.w.toFixed(1) + ' ' + h.toFixed(1));
   }
@@ -191,7 +181,7 @@
       $('i2bar').style.width = Math.min(100, (vc / VC_FINAL) * 100).toFixed(1) + '%';
     }
     if (!manual) {
-      var k = reduce.matches ? 1 : 0.09;
+      var k = reduce.matches ? 1 : 0.085;
       cam.x += (tgt.x - cam.x) * k; cam.y += (tgt.y - cam.y) * k; cam.w += (tgt.w - cam.w) * k;
     }
     apply();
@@ -199,7 +189,7 @@
   }
 
   function toUser(ev) {
-    var r = svg.getBoundingClientRect(), h = cam.w / ASPECT;
+    var r = svg.getBoundingClientRect(), h = cam.w / aspect();
     var scale = Math.min(r.width / cam.w, r.height / h);
     var dw = cam.w * scale, dh = h * scale;
     var ox = r.left + (r.width - dw) / 2, oy = r.top + (r.height - dh) / 2;
@@ -210,13 +200,11 @@
   // ── soldering ──
   var TA = { x: 180, y: 380 }, TB = { x: 180, y: 440 };
   var soldering = false, fromT = null;
-
   function nearTerm(p) {
     if (Math.hypot(p.x - TA.x, p.y - TA.y) < 58) return TA;
     if (Math.hypot(p.x - TB.x, p.y - TB.y) < 58) return TB;
     return null;
   }
-
   function sparkle() {
     var g = $('sparks'); g.innerHTML = '';
     for (var i = 0; i < 16; i++) {
@@ -233,12 +221,55 @@
     setTimeout(function () { g.innerHTML = ''; }, 900);
   }
 
-  function solderDone() {
-    if (S.bat) return;
-    S.bat = true; sparkle(); go(0);
+  // ── sheet open / collapsed ──
+  function setWide(w) {
+    stage.classList.toggle('wide', w);
+    var g = $('edge').querySelector('span');
+    if (g) g.textContent = w ? '▶' : '◀';
+    $('edge').setAttribute('aria-label', w ? 'Open the sheet' : 'Collapse the sheet');
   }
 
-  // ── pan / zoom / solder ──
+  function showCallout(id, label) {
+    $('coTitle').textContent = 'Close ' + id.toUpperCase();
+    $('coText').textContent = 'Throw the switch on the drawing to feed the ' + label + ' branch.';
+    $('callout').hidden = false;
+  }
+  function hideCallout() { $('callout').hidden = true; }
+
+  function openSection(sec) {
+    waitingFor = null; hideCallout();
+    section = Math.max(0, Math.min(4, sec));
+    sheets.forEach(function (sh) { var b = sh.querySelector('.sh-body'); if (b) b.scrollTop = 0; });
+    setWide(false);
+    focusOn(); render();
+  }
+
+  // Ask for the switch instead of jumping: collapse, zoom in, prompt.
+  function promptFor(sec) {
+    var id = 'sw' + sec;
+    if (!S.bat || !$(id)) { openSection(sec); return; }
+    if (S[id]) { openSection(sec); return; }
+    waitingFor = id;
+    setWide(true);
+    focusSwitch(id);
+    showCallout(id, NAMES[sec]);
+    render();
+  }
+
+  function step(dir) {
+    if (dir > 0) {
+      if (section >= 4) return;
+      promptFor(section + 1);
+    } else {
+      if (section <= 0) return;
+      var cur = 'sw' + section;
+      if ($(cur)) S[cur] = false;
+      if (cur === 'sw2') { t2 = 0; vc = 0; }
+      openSection(section - 1);
+    }
+  }
+
+  // ── interaction ──
   var dragging = false, lastPt = null, moved = 0;
 
   svg.addEventListener('pointerdown', function (e) {
@@ -254,7 +285,6 @@
 
   svg.addEventListener('pointermove', function (e) {
     var p = toUser(e);
-
     if (!S.bat) {
       var near = nearTerm(p) || soldering;
       iron.classList.toggle('on', !!near);
@@ -266,9 +296,7 @@
         rubber.classList.add('on');
         rubber.setAttribute('d', 'M' + fromT.x + ' ' + fromT.y + ' L' + p.x.toFixed(0) + ' ' + p.y.toFixed(0));
       }
-    } else {
-      iron.classList.remove('on'); svg.classList.remove('solder');
-    }
+    } else { iron.classList.remove('on'); svg.classList.remove('solder'); }
 
     if (!dragging) return;
     manual = true;
@@ -281,7 +309,11 @@
   function up(e) {
     if (soldering) {
       var t = nearTerm(toUser(e));
-      if (t && fromT && t !== fromT) solderDone();
+      if (t && fromT && t !== fromT && !S.bat) {
+        S.bat = true; sparkle();
+        render();
+        setTimeout(function () { openSection(0); }, 420);
+      }
       soldering = false; fromT = null;
       rubber.classList.remove('on'); rubber.setAttribute('d', '');
     }
@@ -295,52 +327,26 @@
     e.preventDefault();
     manual = true;
     var p = toUser(e), f = Math.exp(e.deltaY * 0.0014);
-    var nw = Math.max(280, Math.min(5200, cam.w * f));
+    var nw = Math.max(280, Math.min(5600, cam.w * f));
     cam.x = p.x - (p.x - cam.x) * (nw / cam.w);
     cam.y = p.y - (p.y - cam.y) * (nw / cam.w);
     cam.w = nw; tgt.x = cam.x; tgt.y = cam.y; tgt.w = cam.w;
     apply();
   }, { passive: false });
 
-  // ── sections ──
-  function setMin(sh, min) {
-    sh.classList.toggle('min', min);
-    var g = sh.querySelector('.sh-min span');
-    if (g) g.textContent = min ? '▴' : '▾';
-    sh.querySelector('.sh-min').setAttribute('aria-label', min ? 'Expand' : 'Collapse');
-  }
-
-  function go(sec) {
-    section = Math.max(0, Math.min(4, sec));
-    sheets.forEach(function (sh) {
-      setMin(sh, false);
-      var b = sh.querySelector('.sh-body'); if (b) b.scrollTop = 0;
-    });
-    focusOn(); render();
-  }
-
-  // Step forward: close the next branch. Step back: open the one we leave.
-  function step(dir) {
-    if (dir > 0) {
-      if (section >= 4) return;
-      var next = section + 1, id = 'sw' + next;
-      if (S.bat && $(id)) { S[id] = true; if (id === 'sw2') { t2 = 0; vc = 0; } }
-      go(next);
-    } else {
-      if (section <= 0) return;
-      var cur = 'sw' + section;
-      if ($(cur)) S[cur] = false;
-      if (cur === 'sw2') { t2 = 0; vc = 0; }
-      go(section - 1);
-    }
-  }
-
   switches.forEach(function (sw) {
     function act() {
-      if (!S.bat) { go(0); return; }
+      if (!S.bat) { openSection(0); return; }
+      var sec = +sw.dataset.sec;
       S[sw.id] = !S[sw.id];
       if (sw.id === 'sw2' && S.sw2) { t2 = 0; vc = 0; }
-      go(+sw.dataset.sec);
+      if (S[sw.id]) {
+        // let the lever swing, then bring the sheet back
+        waitingFor = null; hideCallout(); render();
+        setTimeout(function () { openSection(sec); }, 480);
+      } else {
+        render();
+      }
     }
     sw.addEventListener('click', act);
     sw.addEventListener('keydown', function (e) {
@@ -350,40 +356,41 @@
 
   parts.forEach(function (p) {
     if (p === battery) return;
-    p.addEventListener('click', function () { if (moved < 6) go(+p.dataset.sec); });
+    p.addEventListener('click', function () {
+      if (moved > 6) return;
+      var sec = +p.dataset.sec;
+      if (S.bat && sec > 0 && !S['sw' + sec]) { promptFor(sec); } else { openSection(sec); }
+    });
   });
 
   sheets.forEach(function (sh) {
-    sh.querySelector('.sh-bar').addEventListener('click', function (e) {
-      if (e.target.closest('.sh-min')) return;
-      setMin(sh, !sh.classList.contains('min'));
-    });
-    sh.querySelector('.sh-min').addEventListener('click', function (e) {
-      e.stopPropagation(); setMin(sh, !sh.classList.contains('min'));
-    });
     [].slice.call(sh.querySelectorAll('.nav-btn')).forEach(function (b) {
       b.addEventListener('click', function () { step(+b.dataset.dir); });
     });
   });
 
+  $('edge').addEventListener('click', function () {
+    setWide(!stage.classList.contains('wide'));
+    if (!stage.classList.contains('wide')) { hideCallout(); waitingFor = null; render(); focusOn(); }
+  });
+
   [].slice.call(document.querySelectorAll('.jump button')).forEach(function (b) {
     b.addEventListener('click', function () {
       var n = +b.dataset.go;
-      if (!S.bat) S.bat = true;            // menu skips the circuit entirely
+      if (!S.bat) S.bat = true;
       for (var i = 1; i <= n; i++) { if ($('sw' + i)) S['sw' + i] = true; }
       if (n >= 2) { t2 = 0; vc = 0; }
-      go(n);
+      openSection(n);
     });
   });
 
-  if (pot) pot.addEventListener('input', function () { moveWiper(); render(); });
-  $('fit').addEventListener('click', fit);
+  $('fit').addEventListener('click', function () { setWide(true); fit(); });
   $('reset').addEventListener('click', function () {
     S = { bat: false, sw1: false, sw2: false, sw3: false, sw4: false };
-    t2 = 0; vc = 0; go(0);
+    t2 = 0; vc = 0; openSection(0);
   });
-  $('home').addEventListener('click', function (e) { e.preventDefault(); go(0); });
+  $('home').addEventListener('click', function (e) { e.preventDefault(); openSection(0); });
   window.addEventListener('resize', function () { if (!manual) focusOn(); });
 
-  moveWiper(); focusOn(); render(); requestAnimationFrame(frame);
+  focusOn(); render(); requestAnimationFrame(frame);
 })();

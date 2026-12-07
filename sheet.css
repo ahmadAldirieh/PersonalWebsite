@@ -18,12 +18,20 @@
   --ff-body:'DM Sans',sans-serif;
   --ff-mono:'DM Mono',monospace;
   --ease:cubic-bezier(0.16,1,0.3,1);
+  --split:56%;
 }
 html,body{height:100%;}
 body{background:var(--bg);color:var(--fg);font-family:var(--ff-body);font-weight:300;
   line-height:1.7;overflow:hidden;}
 a{color:inherit;text-decoration:none;}
 .ns{padding:6rem 2rem;text-align:center;color:var(--fg2);}
+
+/* green scrollbars everywhere */
+*{scrollbar-width:thin;scrollbar-color:var(--line2) transparent;}
+*::-webkit-scrollbar{width:10px;height:10px;}
+*::-webkit-scrollbar-track{background:transparent;}
+*::-webkit-scrollbar-thumb{background:var(--line2);border:2px solid var(--bg);border-radius:6px;}
+*::-webkit-scrollbar-thumb:hover{background:var(--a);}
 
 /* ── nav ── */
 .nav{position:fixed;top:0;left:0;right:0;z-index:60;height:54px;padding:0 1.3rem;
@@ -41,10 +49,11 @@ a{color:inherit;text-decoration:none;}
   transition:color 0.4s;white-space:nowrap;}
 .pwr.live{color:var(--a);}
 
-/* ── split stage: content left, circuit right ── */
+/* ── stage: drawing fills it, sheet slides over the left ── */
 .stage{position:fixed;inset:54px 0 0;}
-.canvas{position:absolute;right:0;top:0;bottom:0;width:44%;border-left:1px solid var(--line);}
-.sheets{position:absolute;left:0;top:0;bottom:0;width:56%;padding:1rem 1rem 1rem 1.3rem;}
+.canvas{position:absolute;inset:0;left:var(--split);
+  transition:left 0.62s var(--ease);}
+.stage.wide{--split:0%;}
 #sheet{position:absolute;inset:0;width:100%;height:100%;cursor:grab;touch-action:none;}
 #sheet.drag{cursor:grabbing;}
 #sheet.solder{cursor:none;}
@@ -57,9 +66,8 @@ a{color:inherit;text-decoration:none;}
 .hw.live{opacity:0.92;filter:drop-shadow(0 0 6px var(--a-soft));}
 .fl{fill:none;stroke:#eafff5;stroke-width:11;stroke-linecap:round;
   stroke-dasharray:0 54;opacity:0;transition:opacity 0.35s;}
-/* electrons run negative → positive. Most paths are drawn in the
-   conventional-current direction, so they animate backwards; the
-   battery leads are drawn the other way round and get .fwd. */
+/* electrons run negative → positive; battery leads are drawn the other
+   way round to the bus and branches, so they animate the opposite way */
 .fl.on{opacity:0.95;animation:eBack 1.05s linear infinite;}
 .fl.fwd.on{animation:eFwd 1.05s linear infinite;}
 @keyframes eBack{from{stroke-dashoffset:0;}to{stroke-dashoffset:54;}}
@@ -75,7 +83,7 @@ a{color:inherit;text-decoration:none;}
 .sym text{font-family:var(--ff-mono);fill:#2f7257;transition:fill 0.45s var(--ease);}
 .sym .ref{font-size:27px;letter-spacing:0.05em;}
 .sym .val{font-size:20px;}
-.sym .pin{font-size:25px;}
+.sym .pin{font-size:26px;}
 .sym .nm{font-size:25px;letter-spacing:0.22em;text-anchor:middle;}
 .sym .note{font-size:17px;text-anchor:middle;opacity:0.7;}
 .sym .hint{font-size:22px;fill:var(--a);letter-spacing:0.08em;}
@@ -86,14 +94,17 @@ a{color:inherit;text-decoration:none;}
 .part.on .jdot{fill:var(--a);}
 .gnd path{stroke:var(--dim);stroke-width:4;transition:stroke 0.45s var(--ease);}
 .gnd.on path{stroke:var(--a);}
-.wiperArrow{fill:var(--wire);stroke:none;transition:fill 0.45s var(--ease);}
-.part.on .wiperArrow{fill:var(--a);}
 
+/* LED — unmistakably lit */
+.led .halo{fill:none;stroke:var(--a);stroke-width:2;opacity:0;}
 .led .glow{transition:filter 0.4s;}
-.led .beam{opacity:0;transition:opacity 0.4s;}
-.led.on .beam{opacity:1;stroke:var(--a);}
-.led.on .glow path.fillable{fill:rgba(0,255,136,0.4);}
-.led.on .glow{filter:drop-shadow(0 0 14px var(--a-soft));}
+.led .beam{opacity:0;transition:opacity 0.4s;stroke-width:5;}
+.led.on .beam{opacity:1;stroke:#eafff5;}
+.led.on .glow path.fillable{fill:var(--a);}
+.led.on .glow path{stroke:#eafff5;}
+.led.on .glow{filter:drop-shadow(0 0 10px var(--a)) drop-shadow(0 0 34px var(--a-soft));}
+.led.on .halo{opacity:0.5;animation:pulse 1.9s var(--ease) infinite;}
+@keyframes pulse{0%{r:56;opacity:0.55}70%{opacity:0}100%{r:122;opacity:0}}
 
 /* ── the joint ── */
 .bat .term{fill:var(--bg);stroke:var(--wire);stroke-width:4;transition:stroke 0.4s;cursor:crosshair;}
@@ -121,20 +132,31 @@ a{color:inherit;text-decoration:none;}
 .sw .hit{fill:transparent;}
 .sw .term{fill:var(--bg);stroke:var(--wire);stroke-width:4;transition:stroke 0.4s;}
 .sw .lever{fill:none;stroke:var(--wire);stroke-width:5;stroke-linecap:round;
-  transition:transform 0.36s var(--ease),stroke 0.4s;transform:rotate(28deg);}
+  transition:transform 0.5s var(--ease),stroke 0.4s;transform:rotate(28deg);}
 #sw1 .lever{transform-origin:620px 330px;}
 #sw2 .lever{transform-origin:1000px 330px;}
 #sw3 .lever{transform-origin:1420px 330px;}
-#sw4 .lever{transform-origin:1850px 330px;}
+#sw4 .lever{transform-origin:1950px 330px;}
 .sw.closed .lever{transform:rotate(0deg);}
 .sw.closed .lever,.sw.closed .term{stroke:var(--a);}
 .sw.closed .ref{fill:var(--a);}
 .sw.armed .term{stroke:var(--a);}
 .sw.armed .ref{fill:var(--a);}
-.sw.armed .lever{stroke:var(--a-soft);}
+.sw.armed .lever{stroke:var(--a-soft);animation:nudge 1.5s ease-in-out infinite;}
+@keyframes nudge{0%,100%{opacity:0.45}50%{opacity:1}}
 .sw:hover .lever,.sw:focus-visible .lever{stroke:var(--a);}
 
-/* ── instruments: only the live section ── */
+/* ── callout telling you what to throw ── */
+.callout{position:absolute;left:50%;top:1.1rem;transform:translateX(-50%);z-index:25;
+  max-width:19rem;background:rgba(5,10,8,0.96);border:1px solid var(--a);
+  padding:0.7rem 0.95rem;text-align:center;animation:rise 0.4s var(--ease);}
+.callout b{display:block;font-family:var(--ff-mono);font-size:0.78rem;color:var(--a);
+  letter-spacing:0.08em;margin-bottom:3px;}
+.callout span{font-family:var(--ff-mono);font-size:0.56rem;color:var(--fg2);
+  letter-spacing:0.04em;line-height:1.7;}
+@keyframes rise{from{opacity:0;transform:translateX(-50%) translateY(-8px)}to{opacity:1}}
+
+/* ── instruments ── */
 .inst{position:absolute;right:1rem;bottom:1rem;width:14.5rem;z-index:20;
   background:rgba(5,10,8,0.95);border:1px solid var(--line2);padding:0.6rem 0.75rem 0.5rem;}
 .in-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px;
@@ -147,7 +169,8 @@ a{color:inherit;text-decoration:none;}
 .rl{display:flex;justify-content:space-between;align-items:baseline;gap:8px;padding:2px 0;}
 .rl span{font-family:var(--ff-mono);font-size:0.56rem;color:var(--fg2);}
 .rl b{font-family:var(--ff-mono);font-size:0.7rem;font-weight:400;color:var(--a);}
-.in-w{font-family:var(--ff-mono);font-size:0.52rem;color:var(--warn);margin-top:5px;}
+.in-m{font-family:var(--ff-mono);font-size:0.52rem;color:var(--fg3);line-height:1.9;
+  margin-top:0.5rem;padding-top:0.45rem;border-top:1px solid var(--line);}
 .in-foot{display:flex;justify-content:space-between;align-items:baseline;gap:8px;
   padding-top:0.4rem;border-top:1px solid var(--line);}
 .in-foot span{font-family:var(--ff-mono);font-size:0.5rem;letter-spacing:0.14em;
@@ -155,14 +178,6 @@ a{color:inherit;text-decoration:none;}
 .in-foot b{font-family:var(--ff-mono);font-size:0.7rem;font-weight:400;color:var(--a);}
 .bar{height:3px;background:var(--line);margin-top:7px;overflow:hidden;}
 .bar i{display:block;height:100%;width:0;background:var(--a);transition:width 0.1s linear;}
-.ctl{display:grid;grid-template-columns:1.4rem 1fr;align-items:center;gap:8px;margin-bottom:0.45rem;}
-.ctl label{font-family:var(--ff-mono);font-size:0.6rem;color:var(--fg2);}
-.ctl input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:3px;
-  background:var(--line2);outline:none;}
-.ctl input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;
-  width:12px;height:12px;border-radius:50%;background:var(--a);cursor:pointer;border:none;}
-.ctl input[type=range]::-moz-range-thumb{width:12px;height:12px;border-radius:50%;
-  background:var(--a);cursor:pointer;border:none;}
 
 .tools{position:absolute;left:1rem;top:1rem;z-index:20;display:flex;gap:7px;}
 .tool{font-family:var(--ff-mono);font-size:0.55rem;letter-spacing:0.1em;padding:0.4rem 0.7rem;
@@ -170,29 +185,28 @@ a{color:inherit;text-decoration:none;}
   transition:color 0.2s,border-color 0.2s;}
 .tool:hover{color:var(--a);border-color:var(--a);}
 
-/* ── content sheets ── */
-.sh{position:absolute;inset:1rem 1rem 1rem 1.3rem;display:flex;flex-direction:column;
-  background:rgba(5,10,8,0.97);border:1px solid var(--line2);
-  opacity:0;pointer-events:none;transform:translateY(12px) scale(0.995);
-  transition:opacity 0.42s var(--ease),transform 0.42s var(--ease);}
-.sh.on{opacity:1;pointer-events:auto;transform:none;}
-.sh.min{bottom:auto;height:auto;}
-.sh-bar{flex:0 0 auto;display:flex;justify-content:space-between;align-items:center;gap:1rem;
-  padding:0.6rem 1.1rem;border-bottom:1px solid var(--line2);cursor:pointer;
+/* ── the sheet ── */
+.sheets{position:absolute;left:0;top:0;bottom:0;width:var(--split);
+  padding:1rem 0 1rem 1.3rem;transition:width 0.62s var(--ease);}
+.edge{position:absolute;right:-1px;top:50%;transform:translateY(-50%);z-index:30;
+  width:22px;height:74px;background:rgba(5,10,8,0.97);border:1px solid var(--line2);
+  color:var(--fg3);cursor:pointer;display:flex;align-items:center;justify-content:center;
+  font-size:0.6rem;transition:color 0.2s,border-color 0.2s;}
+.edge:hover{color:var(--a);border-color:var(--a);}
+.stage.wide .edge{right:-23px;}
+
+.sh{position:absolute;inset:1rem 1.3rem 1rem 0;display:flex;flex-direction:column;
+  background:rgba(5,10,8,0.97);border:1px solid var(--line2);overflow:hidden;
+  opacity:0;pointer-events:none;transition:opacity 0.38s var(--ease);}
+.sh.on{opacity:1;pointer-events:auto;}
+.stage.wide .sh{opacity:0;pointer-events:none;}
+.sh-bar{flex:0 0 auto;padding:0.62rem 1.1rem;border-bottom:1px solid var(--line2);
   font-family:var(--ff-mono);font-size:0.56rem;letter-spacing:0.14em;
-  text-transform:uppercase;color:var(--fg3);}
-.sh.min .sh-bar{border-bottom:none;}
-.sh-min{background:none;border:1px solid var(--line2);color:var(--fg3);cursor:pointer;
-  width:26px;height:20px;line-height:1;font-size:0.68rem;display:flex;align-items:center;
-  justify-content:center;transition:color 0.2s,border-color 0.2s;}
-.sh-min:hover{color:var(--a);border-color:var(--a);}
+  text-transform:uppercase;color:var(--fg3);white-space:nowrap;overflow:hidden;}
 .sh-body{flex:1 1 auto;overflow-y:auto;padding:1.7rem 2rem 1.8rem;}
-.sh.min .sh-body,.sh.min .sh-foot{display:none;}
 .sh-foot{flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;gap:1rem;
   padding:0.6rem 1.1rem;border-top:1px solid var(--line2);}
-.foot-note{font-family:var(--ff-mono);font-size:0.52rem;letter-spacing:0.08em;color:var(--fg3);
-  text-align:center;flex:1 1 auto;}
-.nav-btn{font-family:var(--ff-mono);font-size:0.57rem;letter-spacing:0.07em;padding:0.45rem 0.8rem;
+.nav-btn{font-family:var(--ff-mono);font-size:0.58rem;letter-spacing:0.07em;padding:0.5rem 0.85rem;
   background:transparent;border:1px solid var(--line2);color:var(--fg2);cursor:pointer;
   white-space:nowrap;transition:color 0.2s,border-color 0.2s,background 0.2s;}
 .nav-btn:hover:not(:disabled){color:var(--a);border-color:var(--a);}
@@ -217,7 +231,6 @@ a{color:inherit;text-decoration:none;}
 .skip b{color:var(--fg2);font-weight:400;}
 @keyframes breathe{0%,100%{opacity:0.55}50%{opacity:1}}
 
-/* skills */
 .sk{display:flex;flex-direction:column;}
 .sk-row{display:grid;grid-template-columns:8.5rem 1fr;gap:1rem;align-items:start;
   padding:0.7rem 0;border-top:1px solid var(--line);}
@@ -228,6 +241,7 @@ a{color:inherit;text-decoration:none;}
 .pills b{font-family:var(--ff-mono);font-size:0.6rem;font-weight:400;color:var(--fg2);
   padding:3px 8px;border:1px solid var(--line);transition:color 0.2s,border-color 0.2s;}
 .pills b:hover{color:var(--a);border-color:var(--line2);}
+.plain{font-family:var(--ff-mono);font-size:0.6rem;color:var(--fg2);line-height:1.95;}
 
 .job{padding:1.1rem 0;border-top:1px solid var(--line);}
 .job:first-of-type{border-top:none;padding-top:0.3rem;}
@@ -246,15 +260,19 @@ a{color:inherit;text-decoration:none;}
 a.card:hover{background:#0a1611;}
 .ci{aspect-ratio:4/3;overflow:hidden;background:#0a1611;display:flex;align-items:center;justify-content:center;}
 .ci img{width:100%;height:100%;object-fit:cover;transition:transform 0.5s var(--ease);}
-a.card:hover .ci img{transform:scale(1.04);}
+a.card:hover .ci img{transform:scale(1.05);}
 .ci-wip span{font-size:1.7rem;opacity:0.25;}
-.cb{padding:0.8rem 0.9rem 1rem;display:flex;flex-direction:column;gap:0.32rem;}
+.cb{padding:0.8rem 0.9rem 1rem;display:flex;flex-direction:column;gap:0.32rem;flex:1 1 auto;}
 .tags{display:flex;gap:5px;flex-wrap:wrap;}
 .tags span{font-family:var(--ff-mono);font-size:0.5rem;letter-spacing:0.08em;padding:2px 6px;
   border:1px solid var(--line);color:var(--fg3);}
 .cb h3{font-family:var(--ff-mono);font-size:0.86rem;font-weight:500;color:var(--fg);}
 .cb p{font-size:0.77rem;color:var(--fg2);line-height:1.65;}
-.card.wip{opacity:0.55;}
+.more{margin-top:auto;padding-top:0.6rem;font-family:var(--ff-mono);font-size:0.58rem;
+  letter-spacing:0.06em;color:var(--a);transition:padding-left 0.2s var(--ease);}
+a.card:hover .more{padding-left:5px;}
+.more.muted{color:var(--fg3);}
+.card.wip{opacity:0.6;}
 
 .acts{display:flex;gap:9px;flex-wrap:wrap;margin:1.3rem 0;}
 .btn{font-family:var(--ff-mono);font-size:0.66rem;letter-spacing:0.05em;padding:0.68rem 1.1rem;
@@ -265,36 +283,30 @@ a.card:hover .ci img{transform:scale(1.04);}
 
 @media(prefers-reduced-motion:reduce){
   .fl.on,.fl.fwd.on{animation:none;opacity:0.85;}
-  .cue,.bat .hint{animation:none;opacity:1;}
-  .sh{transition:opacity 0.2s linear;transform:none;}
+  .cue,.bat .hint,.led.on .halo,.sw.armed .lever{animation:none;opacity:1;}
+  .sh,.canvas,.sheets{transition:opacity 0.2s linear;}
 }
 
 @media(max-width:1180px){
-  .canvas{width:40%;}
-  .sheets{width:60%;}
+  :root{--split:62%;}
   .sk-row{grid-template-columns:1fr;gap:0.45rem;}
 }
 @media(max-width:900px){
+  :root{--split:100%;}
   .jump{gap:0.8rem;}
   .jump button{font-size:0.57rem;}
-  .stage{inset:54px 0 0;}
-  .canvas{position:absolute;left:0;right:0;top:0;height:34%;width:auto;border-left:none;
-    border-bottom:1px solid var(--line);}
-  .sheets{position:absolute;left:0;right:0;top:34%;bottom:0;width:auto;padding:0.6rem;}
-  .sh{inset:0.6rem;}
+  .canvas{inset:0;left:0;top:0;height:36%;}
+  .sheets{top:36%;width:100%;padding:0.6rem;}
+  .sh{inset:0;}
   .sh-body{padding:1.1rem 1.1rem 1.2rem;}
-  /* a strip under the drawing, so it stops covering the circuit */
-  .inst{left:0;right:0;bottom:0;width:auto;display:flex;align-items:center;gap:0.9rem;
-    overflow-x:auto;padding:0.4rem 0.6rem;border:none;border-top:1px solid var(--line2);}
-  .in-head,.in-foot{border:none;padding:0;flex:0 0 auto;gap:5px;}
-  .in-blk{padding:0;}
-  .in-blk.on{display:flex;align-items:center;gap:0.9rem;flex:0 0 auto;}
-  .rl{gap:5px;padding:0;flex:0 0 auto;}
-  .bar{display:none;}
-  .ctl{margin:0;width:6.5rem;}
-  .in-w{margin:0;white-space:nowrap;}
+  .stage.wide .sheets{top:100%;}
+  .stage.wide .canvas{height:100%;}
+  .edge{right:50%;top:-1px;transform:translateX(50%);width:74px;height:20px;}
+  .stage.wide .edge{right:50%;top:auto;bottom:0;}
+  .inst{right:0.6rem;bottom:0.6rem;width:11rem;padding:0.45rem 0.55rem 0.4rem;}
+  .in-m{display:none;}
   .tools{left:0.6rem;top:0.6rem;}
-  .foot-note{display:none;}
+  .callout{top:auto;bottom:0.6rem;max-width:16rem;}
   .h1{font-size:clamp(1.9rem,8vw,2.6rem);}
 }
 @media(max-width:640px){
