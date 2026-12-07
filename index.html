@@ -65,8 +65,8 @@
           <path class="w fwd" data-net="r1" d="M620 1040 H1000"/>
           <path class="w fwd" data-net="r2" d="M1000 1040 H1120"/>
           <path class="w fwd" data-net="r3" d="M1120 1040 H1250"/>
-          <path class="w fwd" data-net="r4" d="M1250 1040 H1880"/>
-          <path class="w fwd" data-net="r5" d="M1880 1040 H1950"/>
+          <path class="w fwd" data-net="r4" d="M1250 1040 H1790"/>
+          <path class="w fwd" data-net="r5" d="M1790 1040 H1950"/>
 
           <path class="w" data-net="b1" d="M620 240 V330"/>
           <path class="w" data-net="b1" d="M620 410 V500"/>
@@ -88,7 +88,7 @@
           <path class="w nf" data-net="b3in" d="M1250 700 H1300 V500 H1380 V560"/>
           <path class="w" data-net="b3n" d="M1500 560 V500"/>
           <path class="w" data-net="b3f" d="M1500 500 H1640 V576 L1616 590 L1664 618 L1616 646 L1664 674 L1616 702 L1640 716 V900 H1440"/>
-          <path class="w" data-net="b3g" d="M1500 500 V460 H1880 V556 L1856 570 L1904 598 L1856 626 L1904 654 L1856 682 L1880 696 V1040"/>
+          <path class="w" data-net="b3g" d="M1500 500 V460 H1790 V556 L1766 570 L1814 598 L1766 626 L1814 654 L1766 682 L1790 696 V1040"/>
           <path class="w" data-net="b3o" d="M1440 720 V900"/>
 
           <path class="w" data-net="b4" d="M1950 240 V330"/>
@@ -124,7 +124,7 @@
             <text class="ref" x="900" y="836">R6</text><text class="val" x="900" y="862">2k0</text>
             <rect class="mask" x="1062" y="828" width="116" height="60"/>
             <path d="M1064 836 H1176 M1064 880 H1176"/>
-            <text class="ref" x="1194" y="850">C1</text><text class="val" x="1194" y="876">470 µF</text>
+            <text class="ref" x="1194" y="850">C1</text><text class="val" x="1194" y="876">470 uF</text>
             <text class="nm" x="1000" y="190">EXPERIENCE</text>
           </g>
 
@@ -139,7 +139,7 @@
             <text class="val" x="1322" y="494" text-anchor="end">Vin</text>
             <text class="val" x="1412" y="876" text-anchor="end">Vout</text>
             <text class="ref" x="1686" y="606">Rf</text><text class="val" x="1686" y="632">20k</text>
-            <text class="ref" x="1926" y="606">Rg</text><text class="val" x="1926" y="632">10k</text>
+            <text class="ref" x="1836" y="606">Rg</text><text class="val" x="1836" y="632">10k</text>
             <circle class="jdot" cx="1250" cy="700" r="8"/>
             <circle class="jdot" cx="1500" cy="500" r="8"/>
             <text class="nm" x="1420" y="190">PROJECTS</text>
@@ -179,7 +179,7 @@
             <circle class="jdot" cx="1000" cy="1040" r="8"/>
             <circle class="jdot" cx="1120" cy="1040" r="8"/>
             <circle class="jdot" cx="1250" cy="1040" r="8"/>
-            <circle class="jdot" cx="1880" cy="1040" r="8"/>
+            <circle class="jdot" cx="1790" cy="1040" r="8"/>
           </g>
         </g>
 
@@ -223,14 +223,14 @@
         <div class="in-head"><span id="inTitle">source</span><b id="inBus">0.0 V</b></div>
         <div class="in-blk" data-sec="0"><div class="rl"><span>state</span><b id="in0">open circuit</b></div></div>
         <div class="in-blk" data-sec="1">
-          <div class="rl"><span>R1 ∥ R2</span><b>5k0</b></div>
+          <div class="rl"><span>R1 &#124;&#124; R2</span><b>5k0</b></div>
           <div class="rl"><span>each leg</span><b id="i1l">—</b></div>
           <div class="rl"><span>branch</span><b id="i1i">—</b></div>
         </div>
         <div class="in-blk" data-sec="2">
           <div class="rl"><span>branch</span><b id="i2i">—</b></div>
           <div class="rl"><span>V on C1</span><b id="i2v">0.0 V</b></div>
-          <div class="rl"><span>τ = RC</span><b>0.47 s</b></div>
+          <div class="rl"><span>RC time const</span><b>0.47 s</b></div>
           <div class="bar"><i id="i2bar"></i></div>
         </div>
         <div class="in-blk" data-sec="3">
@@ -276,7 +276,7 @@
       </section>
 
       <section class="sh" data-sec="1">
-        <div class="sh-bar"><span class="sh-ref">R1 ∥ R2 &nbsp;·&nbsp; sheet 2 of 5</span></div>
+        <div class="sh-bar"><span class="sh-ref">R1 &#124;&#124; R2 &nbsp;·&nbsp; sheet 2 of 5</span></div>
         <div class="sh-body">
           <h2 class="h2">About</h2>
           <p class="lede">I work both sides of the stack — schematics in EPLAN and boards in Altium on one side, code and machine learning on the other.</p>
@@ -443,7 +443,6 @@
             <a href="https://github.com/ahmadAldirieh" target="_blank" rel="noopener" class="btn ghost">GitHub ↗</a>
             <a href="resume.pdf" target="_blank" rel="noopener" class="btn ghost">Resume ↗</a>
           </div>
-          <p class="p">Based in Waterloo, Ontario.</p>
         </div>
         <div class="sh-foot">
           <button class="nav-btn" data-dir="-1">← previous</button>

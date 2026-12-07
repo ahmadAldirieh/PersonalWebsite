@@ -16,7 +16,8 @@
   --hot:#ff8a3d;
   --ff-head:'Unbounded',sans-serif;
   --ff-body:'DM Sans',sans-serif;
-  --ff-mono:'DM Mono',monospace;
+  /* DM Mono has no Greek or maths glyphs — fall back rather than show tofu */
+  --ff-mono:'DM Mono',ui-monospace,'Cascadia Mono','Segoe UI Mono',Consolas,monospace;
   --ease:cubic-bezier(0.16,1,0.3,1);
   --split:56%;
 }
