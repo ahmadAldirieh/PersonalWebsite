@@ -50,7 +50,7 @@
               d="M 140 180 H 1180 A 70 70 0 0 1 1180 320 H 220 A 70 70 0 0 0 220 460 H 1180 A 70 70 0 0 1 1180 600 H 140"
               fill="none" stroke="var(--accent)" stroke-width="3.5" stroke-linecap="round"/>
 
-        <g class="comp" id="c0" data-x="300" data-y="180" data-i="0" tabindex="0" role="button" aria-label="Go to identity">
+        <g class="comp" id="c0" data-x="300" data-y="180" tabindex="0" role="button" aria-label="Go to identity">
           <rect class="mask" x="262" y="152" width="76" height="56"/>
           <g class="sym">
             <path d="M288 158 V202"/>
@@ -58,41 +58,58 @@
           </g>
           <circle class="halo" cx="300" cy="180" r="44"/>
           <text class="ref" x="300" y="128">V1</text>
+          <text class="val" x="300" y="150">+24 V</text>
           <text class="nm" x="300" y="238">Identity</text>
         </g>
 
-        <g class="comp" id="c1" data-x="800" data-y="180" data-i="1" tabindex="0" role="button" aria-label="Go to about">
+        <g class="comp" id="c1" data-x="800" data-y="180" tabindex="0" role="button" aria-label="Go to about">
           <rect class="mask" x="752" y="152" width="96" height="56"/>
           <g class="sym">
             <path d="M756 180 l10 -16 l15 32 l15 -32 l15 32 l15 -32 l10 16"/>
           </g>
           <circle class="halo" cx="800" cy="180" r="48"/>
           <text class="ref" x="800" y="128">R1</text>
+          <text class="val" x="800" y="150">4k7</text>
           <text class="nm" x="800" y="238">About</text>
         </g>
 
-        <g class="comp" id="c2" data-x="760" data-y="320" data-i="2" tabindex="0" role="button" aria-label="Go to experience">
+        <g class="comp" id="c2" data-x="760" data-y="320" tabindex="0" role="button" aria-label="Go to experience">
           <rect class="mask" x="736" y="286" width="48" height="68"/>
           <g class="sym">
             <path d="M750 292 V348"/>
             <path d="M770 292 V348"/>
           </g>
           <circle class="halo" cx="760" cy="320" r="46"/>
-          <text class="ref" x="760" y="268">C1</text>
+          <text class="ref" x="760" y="252">C1</text>
+          <text class="val" x="760" y="274">100 &#181;F</text>
           <text class="nm" x="760" y="378">Experience</text>
         </g>
 
-        <g class="comp" id="c3" data-x="640" data-y="460" data-i="3" tabindex="0" role="button" aria-label="Go to projects">
+        <g class="comp" id="c3" data-x="640" data-y="460" tabindex="0" role="button" aria-label="Go to projects">
           <rect class="mask" x="596" y="412" width="92" height="96"/>
           <g class="sym">
             <path d="M606 418 L606 502 L684 460 Z" class="fillable"/>
           </g>
           <circle class="halo" cx="640" cy="460" r="56"/>
-          <text class="ref" x="640" y="400">U1</text>
+          <text class="ref" x="640" y="380">U1</text>
+          <text class="val" x="640" y="402">gain</text>
           <text class="nm" x="640" y="530">Projects</text>
         </g>
 
-        <g class="comp" id="c4" data-x="700" data-y="600" data-i="4" tabindex="0" role="button" aria-label="Go to contact">
+        <g class="comp" id="c4" data-x="1000" data-y="600" tabindex="0" role="button" aria-label="Go to the live filter">
+          <rect class="mask" x="952" y="572" width="96" height="56"/>
+          <g class="sym">
+            <path d="M956 600 l10 -16 l15 32 l15 -32 l15 32 l15 -32 l10 16"/>
+            <path d="M1000 646 L992 632 L1008 632 Z" class="fillable"/>
+            <path d="M1000 668 V646"/>
+          </g>
+          <circle class="halo" cx="1000" cy="600" r="48"/>
+          <text class="ref" x="1000" y="528">RC1</text>
+          <text class="val" x="1000" y="550">variable</text>
+          <text class="nm" x="1000" y="700">Live filter</text>
+        </g>
+
+        <g class="comp" id="c5" data-x="700" data-y="600" tabindex="0" role="button" aria-label="Go to contact">
           <rect class="mask" x="662" y="566" width="76" height="68"/>
           <g class="sym">
             <path d="M676 572 L676 628 L716 600 Z" class="fillable"/>
@@ -108,6 +125,7 @@
       </svg>
 
       <div class="panels" id="panels">
+
         <article class="panel is-on" data-i="0">
           <div class="p-ref">V1 &nbsp;·&nbsp; source</div>
           <h1 class="p-h1">Ahmad<br>Aldirieh</h1>
@@ -116,32 +134,68 @@
         </article>
 
         <article class="panel" data-i="1">
-          <div class="p-ref">R1 &nbsp;·&nbsp; 4.7k&#8486;</div>
+          <div class="p-ref">R1 &nbsp;·&nbsp; 4k7</div>
           <h2 class="p-h2">About</h2>
-          <p class="p-body">Placeholder copy. This is where the longer version goes — travel, marathon training, chess, Barcelona.</p>
+          <p class="p-body">I work both sides of the stack — schematics in EPLAN and boards in Altium on one side, code and ML on the other. BASc Electrical Engineering at Waterloo, expected 2030.</p>
+          <p class="p-body">Outside of it: training for a marathon, lifting (around an 850&nbsp;lb total), travelling whenever a term break allows, and losing chess games at roughly an 800 rating. Barcelona supporter.</p>
         </article>
 
         <article class="panel" data-i="2">
-          <div class="p-ref">C1 &nbsp;·&nbsp; 100&#181;F</div>
+          <div class="p-ref">C1 &nbsp;·&nbsp; 100 &#181;F</div>
           <h2 class="p-h2">Experience</h2>
-          <p class="p-body">Rittal, ATS, Formula Electric, Dr. Li's lab. Each one becomes a sub-sheet.</p>
+          <ul class="rows">
+            <li><b>Electrical Engineering Technician</b><span>Rittal Limited Canada</span><i>2026 — present</i></li>
+            <li><b>Control Systems Hardware Design</b><span>ATS Corporation</span><i>Jan — May 2026</i></li>
+            <li><b>Electrical Subsystem Member</b><span>UW Formula Electric</span><i>2025 — 2026</i></li>
+            <li><b>Student Researcher</b><span>Dr. Eugene Li's lab</span><i>2024 — 2025</i></li>
+          </ul>
         </article>
 
         <article class="panel" data-i="3">
           <div class="p-ref">U1 &nbsp;·&nbsp; gain stage</div>
           <h2 class="p-h2">Projects</h2>
-          <p class="p-body">Enclosure designs, Inferno-1400, HRVita, Frenzy Flyer. Cross-reference to each sheet.</p>
+          <p class="p-note">Enclosure designs in progress — drawings pending release.</p>
+          <div class="xrefs">
+            <a class="xref" href="project-firefighter.html">Inferno-1400<span>&#8594; /2.A1</span></a>
+            <a class="xref" href="project-hrvita.html">HRVita<span>&#8594; /2.B3</span></a>
+            <a class="xref" href="project-frenzyflyer.html">Frenzy Flyer<span>&#8594; /2.C2</span></a>
+            <a class="xref" href="project-sumo.html">Sumo Robot<span>&#8594; /2.D4</span></a>
+            <a class="xref" href="project-linefollower.html">Line Follower<span>&#8594; /2.D6</span></a>
+          </div>
         </article>
 
         <article class="panel" data-i="4">
+          <div class="p-ref">RC1 &nbsp;·&nbsp; low-pass</div>
+          <h2 class="p-h2">Live filter</h2>
+          <p class="p-body p-tight">A first-order RC low-pass, solved in the browser. Move R and C, watch the corner move.</p>
+
+          <div class="ctl">
+            <label for="rc-r">R</label>
+            <input type="range" id="rc-r" min="0" max="300" value="160" step="1">
+            <output id="rc-rv">4.7 k&#8486;</output>
+          </div>
+          <div class="ctl">
+            <label for="rc-c">C</label>
+            <input type="range" id="rc-c" min="0" max="300" value="211" step="1">
+            <output id="rc-cv">33 nF</output>
+          </div>
+
+          <canvas id="rc-plot" width="760" height="300" aria-label="Magnitude response of the filter"></canvas>
+
+          <p class="rc-read">f<sub>c</sub> = 1 / 2&#960;RC = <b id="rc-fc">1.03 kHz</b></p>
+        </article>
+
+        <article class="panel" data-i="5">
           <div class="p-ref">D1 &nbsp;·&nbsp; output</div>
           <h2 class="p-h2">Contact</h2>
-          <p class="p-body">Signal reaches the load.</p>
+          <p class="p-body p-tight">Signal reaches the load. Looking for software-focused co-op terms.</p>
           <div class="p-actions">
             <a href="mailto:a2aldiri@uwaterloo.ca" class="btn-main">Send an email ↗</a>
             <a href="http://linkedin.com/in/ahmad-dirieh" target="_blank" rel="noopener" class="btn-ghost">LinkedIn ↗</a>
+            <a href="https://github.com/ahmadAldirieh" target="_blank" rel="noopener" class="btn-ghost">GitHub ↗</a>
           </div>
         </article>
+
       </div>
 
       <div class="tblock" aria-hidden="true">
@@ -150,8 +204,8 @@
           <div class="tb-cell"><span>title</span><b id="tb-title">IDENTITY</b></div>
         </div>
         <div class="tb-row">
-          <div class="tb-cell"><span>sheet</span><b id="tb-sheet">1/5</b></div>
-          <div class="tb-cell"><span>rev</span><b>02</b></div>
+          <div class="tb-cell"><span>sheet</span><b id="tb-sheet">1/6</b></div>
+          <div class="tb-cell"><span>rev</span><b>03</b></div>
           <div class="tb-cell"><span>scale</span><b id="tb-scale">1:1</b></div>
         </div>
       </div>

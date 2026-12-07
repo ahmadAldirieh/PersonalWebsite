@@ -165,6 +165,107 @@
     });
   });
 
+  // ── LIVE RC LOW-PASS ──
+  var rcR = document.getElementById('rc-r');
+  var rcC = document.getElementById('rc-c');
+  var rcRv = document.getElementById('rc-rv');
+  var rcCv = document.getElementById('rc-cv');
+  var rcFc = document.getElementById('rc-fc');
+  var plot = document.getElementById('rc-plot');
+
+  var PREFIX = [[1e9, 'G'], [1e6, 'M'], [1e3, 'k'], [1, ''],
+                [1e-3, 'm'], [1e-6, 'µ'], [1e-9, 'n'], [1e-12, 'p']];
+
+  function eng(v, unit) {
+    for (var i = 0; i < PREFIX.length; i++) {
+      if (v >= PREFIX[i][0] * 0.999) {
+        var s = v / PREFIX[i][0];
+        var txt = s < 10 ? s.toFixed(2) : (s < 100 ? s.toFixed(1) : s.toFixed(0));
+        return txt + ' ' + PREFIX[i][1] + unit;
+      }
+    }
+    return v.toExponential(2) + ' ' + unit;
+  }
+
+  function rVal() { return Math.pow(10, 1 + (rcR.value / 300) * 5); }   // 10 Ω … 1 MΩ
+  function cVal() { return Math.pow(10, -11 + (rcC.value / 300) * 5); } // 10 pF … 1 µF
+
+  function cssVar(n) {
+    return getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+  }
+
+  function drawRC() {
+    if (!plot) return;
+    var R = rVal(), C = cVal(), fc = 1 / (2 * Math.PI * R * C);
+    rcRv.textContent = eng(R, 'Ω');
+    rcCv.textContent = eng(C, 'F');
+    rcFc.textContent = eng(fc, 'Hz');
+
+    var w = plot.width, h = plot.height, g = plot.getContext('2d');
+    g.clearRect(0, 0, w, h);
+
+    var LF0 = 0, LF1 = 8, DB0 = 6, DB1 = -54;
+    var pad = { l: 78, r: 16, t: 18, b: 44 };
+    var pw = w - pad.l - pad.r, ph = h - pad.t - pad.b;
+
+    function X(f) { return pad.l + (Math.log(f) / Math.LN10 - LF0) / (LF1 - LF0) * pw; }
+    function Y(db) { return pad.t + (DB0 - db) / (DB0 - DB1) * ph; }
+
+    var border = cssVar('--border2') || 'rgba(128,128,128,0.3)';
+    var dim = cssVar('--fg3') || '#667';
+    var accent = cssVar('--accent') || '#0bb';
+
+    g.lineWidth = 1;
+    g.strokeStyle = border;
+    g.font = '18px monospace';
+    g.fillStyle = dim;
+
+    var d, db, y;
+    for (d = 0; d <= 8; d++) {
+      var x = X(Math.pow(10, d));
+      g.beginPath(); g.moveTo(x, pad.t); g.lineTo(x, pad.t + ph); g.stroke();
+    }
+    g.textAlign = 'right'; g.textBaseline = 'middle';
+    for (db = 0; db >= -48; db -= 12) {
+      y = Y(db);
+      g.beginPath(); g.moveTo(pad.l, y); g.lineTo(pad.l + pw, y); g.stroke();
+      g.fillText(db + ' dB', pad.l - 10, y);
+    }
+
+    g.setLineDash([5, 6]);
+    g.strokeStyle = dim;
+    g.beginPath(); g.moveTo(pad.l, Y(-3)); g.lineTo(pad.l + pw, Y(-3)); g.stroke();
+    g.beginPath(); g.moveTo(X(fc), pad.t); g.lineTo(X(fc), pad.t + ph); g.stroke();
+    g.setLineDash([]);
+
+    g.strokeStyle = accent;
+    g.lineWidth = 3;
+    g.beginPath();
+    for (var px = 0; px <= pw; px++) {
+      var f = Math.pow(10, LF0 + (px / pw) * (LF1 - LF0));
+      var mag = 1 / Math.sqrt(1 + (f / fc) * (f / fc));
+      var dbv = 20 * Math.log(mag) / Math.LN10;
+      y = Y(Math.max(DB1, dbv));
+      if (px === 0) g.moveTo(pad.l + px, y); else g.lineTo(pad.l + px, y);
+    }
+    g.stroke();
+
+    g.fillStyle = accent;
+    g.beginPath(); g.arc(X(fc), Y(-3), 5, 0, Math.PI * 2); g.fill();
+
+    g.fillStyle = dim; g.textAlign = 'center'; g.textBaseline = 'top';
+    [[1, '1'], [1e2, '100'], [1e4, '10k'], [1e6, '1M'], [1e8, '100M']].forEach(function (t) {
+      g.fillText(t[1], X(t[0]), pad.t + ph + 10);
+    });
+  }
+
+  if (rcR && rcC && plot) {
+    rcR.addEventListener('input', drawRC);
+    rcC.addEventListener('input', drawRC);
+    if (themeBtn) themeBtn.addEventListener('click', function () { setTimeout(drawRC, 80); });
+    drawRC();
+  }
+
   window.addEventListener('scroll', onScroll, { passive: true });
   window.addEventListener('resize', update);
 
