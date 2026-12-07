@@ -59,6 +59,8 @@ img,video{display:block;max-width:100%;height:auto}
 }
 
 body{background:var(--bg);color:var(--fg);font-family:var(--ff-body);font-weight:300;line-height:1.7;overflow-x:hidden;transition:background 0.3s,color 0.3s;}
+/* Dark only — the light palette was dropped, so the toggle has nothing to do. */
+.theme-btn{display:none !important;}
 
 /* ── NAV ── */
 .nav{position:fixed;top:0;left:0;right:0;z-index:200;background:var(--bg);border-bottom:1px solid var(--border2);transition:background 0.3s;}

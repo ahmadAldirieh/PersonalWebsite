@@ -3,228 +3,321 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Ahmad Aldirieh — Electrical Engineering at Waterloo. Enclosure and power distribution design at Rittal. Portfolio drawn as a schematic sheet.">
+  <meta name="description" content="Ahmad Aldirieh — Electrical Engineering at Waterloo. Enclosure and power distribution design at Rittal. A portfolio wired as a live schematic.">
   <title>Ahmad Aldirieh</title>
   <link rel="canonical" href="https://ahmadaldirieh.com/">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://ahmadaldirieh.com/">
   <meta property="og:title" content="Ahmad Aldirieh — Electrical Engineering">
-  <meta property="og:description" content="EE at Waterloo. Enclosure and power distribution design at Rittal. A portfolio you read like a schematic.">
+  <meta property="og:description" content="EE at Waterloo. Enclosure and power distribution design at Rittal. Close the switches and read the circuit.">
   <meta name="twitter:card" content="summary">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@300;400;600;700;900&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;1,9..40,300&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
-  <link rel="stylesheet" href="lab.css">
+  <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@300;400;600;700;900&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="sheet.css">
 </head>
-<body class="lab-body">
+<body>
 
-  <header class="lab-nav">
-    <a href="index.html" class="lab-logo">AA</a>
-    <div class="lab-nav-right">
-      <a href="plain.html" class="lab-plain">Plain view</a>
-      <a href="resume.pdf" target="_blank" rel="noopener" class="lab-plain">Resume ↗</a>
-      <button class="theme-btn" id="theme-btn" aria-label="Toggle theme">
-        <svg class="icon-sun" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
-        <svg class="icon-moon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
-      </button>
+  <header class="nav">
+    <a href="#" class="logo" id="home">AA</a>
+    <div class="nav-right">
+      <span class="pwr" id="pwr">● BUS DE-ENERGIZED</span>
+      <a href="resume.pdf" target="_blank" rel="noopener" class="nlink">Resume ↗</a>
     </div>
   </header>
 
-  <div class="lab-scroll" id="scroller">
-    <div class="lab-stage">
+  <main class="stage" id="stage">
 
-      <svg id="sheet" viewBox="0 0 1400 760" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
-        <defs>
-          <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
-            <path d="M40 0 L0 0 0 40" fill="none" stroke="var(--border)" stroke-width="0.6"/>
-          </pattern>
-        </defs>
-
-        <rect class="sheet-bg" x="-600" y="-600" width="2600" height="2000" fill="url(#grid)"/>
-
-        <path id="trace"
-              d="M 140 180 H 1180 A 70 70 0 0 1 1180 320 H 220 A 70 70 0 0 0 220 460 H 1180 A 70 70 0 0 1 1180 600 H 140"
-              fill="none" stroke="var(--trace-dim)" stroke-width="3" stroke-linecap="round"/>
-
-        <path id="flow"
-              d="M 140 180 H 1180 A 70 70 0 0 1 1180 320 H 220 A 70 70 0 0 0 220 460 H 1180 A 70 70 0 0 1 1180 600 H 140"
-              fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" opacity="0.35"/>
-
-        <path id="live"
-              d="M 140 180 H 1180 A 70 70 0 0 1 1180 320 H 220 A 70 70 0 0 0 220 460 H 1180 A 70 70 0 0 1 1180 600 H 140"
-              fill="none" stroke="var(--accent)" stroke-width="3.5" stroke-linecap="round"/>
-
-        <g class="comp" id="c0" data-x="300" data-y="180" tabindex="0" role="button" aria-label="Go to identity">
-          <rect class="mask" x="262" y="152" width="76" height="56"/>
-          <g class="sym">
-            <path d="M288 158 V202"/>
-            <path d="M304 169 V191"/>
+    <svg id="sheet" viewBox="0 0 2400 1400" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+      <defs>
+        <pattern id="fine" width="40" height="40" patternUnits="userSpaceOnUse">
+          <path d="M40 0 H0 V40" fill="none" stroke="#0a2f22" stroke-width="0.8"/>
+        </pattern>
+        <pattern id="schem" width="520" height="440" patternUnits="userSpaceOnUse">
+          <rect width="520" height="440" fill="url(#fine)"/>
+          <g fill="none" stroke="#0d3b2a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M40 90 H96 l9 -15 l14 30 l14 -30 l14 30 l9 -15 H212"/>
+            <path d="M300 60 V110 M322 60 V110 M311 110 V140"/>
+            <rect x="392" y="62" width="76" height="56"/>
+            <path d="M392 80 H364 M392 100 H364 M468 90 H496"/>
+            <path d="M80 250 V300 M60 300 H100 M68 312 H92 M76 324 H84"/>
+            <path d="M190 232 L190 300 L246 266 Z"/>
+            <path d="M160 250 H190 M160 282 H190 M246 266 H286"/>
+            <path d="M350 250 h18 a14 14 0 0 1 0 28 h-18 a14 14 0 0 1 0 -28 M330 264 H350"/>
+            <path d="M420 250 q14 -22 28 0 q14 -22 28 0 q14 -22 28 0"/>
+            <path d="M60 390 H180 M240 390 H330 M380 390 H500"/>
+            <circle cx="210" cy="390" r="5"/>
+            <circle cx="355" cy="390" r="5"/>
           </g>
-          <circle class="halo" cx="300" cy="180" r="44"/>
-          <text class="ref" x="300" y="128">V1</text>
-          <text class="val" x="300" y="150">+24 V</text>
-          <text class="nm" x="300" y="238">Identity</text>
+        </pattern>
+      </defs>
+
+      <rect class="bgfill" x="-1400" y="-1200" width="5400" height="4000" fill="url(#schem)"/>
+
+      <g id="wires">
+        <path class="w" data-net="src"  d="M200 640 V260"/>
+        <path class="w" data-net="src"  d="M200 260 H380"/>
+        <path class="w" data-net="src"  d="M200 1140 V760"/>
+
+        <path class="w" data-net="tA" d="M460 260 H720"/>
+        <path class="w" data-net="tB" d="M720 260 H1200"/>
+        <path class="w" data-net="tC" d="M1200 260 H1680"/>
+        <path class="w" data-net="tD" d="M1680 260 H2160"/>
+
+        <path class="w" data-net="uD" d="M2160 1140 H1680"/>
+        <path class="w" data-net="uC" d="M1680 1140 H1200"/>
+        <path class="w" data-net="uB" d="M1200 1140 H720"/>
+        <path class="w" data-net="uA" d="M720 1140 H200"/>
+
+        <path class="w" data-net="b1" d="M720 260 V330"/>
+        <path class="w" data-net="b1" d="M720 410 V520"/>
+        <path class="w" data-net="b1" d="M720 520 H640 V820 H720"/>
+        <path class="w" data-net="b1" d="M720 520 H800 V820 H720"/>
+        <path class="w" data-net="b1" d="M720 820 V1140"/>
+
+        <path class="w" data-net="b2" d="M1200 260 V330"/>
+        <path class="w" data-net="b2" d="M1200 410 V820"/>
+        <path class="w" data-net="b2" d="M1200 820 V1140"/>
+        <path class="w nf" data-net="b2" d="M1200 820 H1320 V1000"/>
+        <path class="w nf" data-net="b2" d="M1320 1044 V1140"/>
+
+        <path class="w" data-net="b3" d="M1680 260 V340"/>
+        <path class="w" data-net="b3a" d="M1560 420 V900 H1680"/>
+        <path class="w" data-net="b3b" d="M1800 420 V900 H1680"/>
+        <path class="w" data-net="b3" d="M1680 900 V1140"/>
+
+        <path class="w" data-net="b4" d="M2160 260 V330"/>
+        <path class="w" data-net="b4" d="M2160 410 V820"/>
+        <path class="w" data-net="b4" d="M2160 920 V1140"/>
+
+        <path class="w nf" data-net="gnd" d="M960 1140 V1230"/>
+      </g>
+
+      <g id="hot"></g>
+      <g id="dots"></g>
+
+      <g class="sym" id="symbols">
+        <g class="part" data-sec="0">
+          <rect class="mask" x="168" y="630" width="64" height="140"/>
+          <path d="M160 660 H240 M182 686 H218 M160 714 H240 M182 740 H218"/>
+          <text class="ref" x="118" y="680">V1</text>
+          <text class="val" x="118" y="706">24 V</text>
         </g>
 
-        <g class="comp" id="c1" data-x="800" data-y="180" tabindex="0" role="button" aria-label="Go to about">
-          <rect class="mask" x="752" y="152" width="96" height="56"/>
-          <g class="sym">
-            <path d="M756 180 l10 -16 l15 32 l15 -32 l15 32 l15 -32 l10 16"/>
-          </g>
-          <circle class="halo" cx="800" cy="180" r="48"/>
-          <text class="ref" x="800" y="128">R1</text>
-          <text class="val" x="800" y="150">4k7</text>
-          <text class="nm" x="800" y="238">About</text>
+        <g class="part" data-sec="4">
+          <rect class="mask" x="930" y="1224" width="60" height="80"/>
+          <path d="M920 1230 H1000 M934 1252 H986 M950 1274 H970"/>
+          <text class="ref" x="1012" y="1252">GND</text>
         </g>
 
-        <g class="comp" id="c2" data-x="760" data-y="320" tabindex="0" role="button" aria-label="Go to experience">
-          <rect class="mask" x="736" y="286" width="48" height="68"/>
-          <g class="sym">
-            <path d="M750 292 V348"/>
-            <path d="M770 292 V348"/>
-          </g>
-          <circle class="halo" cx="760" cy="320" r="46"/>
-          <text class="ref" x="760" y="252">C1</text>
-          <text class="val" x="760" y="274">100 &#181;F</text>
-          <text class="nm" x="760" y="378">Experience</text>
+        <g class="part" data-sec="1">
+          <rect class="mask" x="604" y="590" width="72" height="140"/>
+          <path d="M640 590 l-16 10 l32 20 l-32 20 l32 20 l-32 20 l16 10"/>
+          <text class="ref" x="556" y="650">R1</text>
+          <text class="val" x="556" y="676">10k</text>
+        </g>
+        <g class="part" data-sec="1">
+          <rect class="mask" x="764" y="590" width="72" height="140"/>
+          <path d="M800 590 l-16 10 l32 20 l-32 20 l32 20 l-32 20 l16 10"/>
+          <text class="ref" x="852" y="650">R2</text>
+          <text class="val" x="852" y="676">10k</text>
         </g>
 
-        <g class="comp" id="c3" data-x="640" data-y="460" tabindex="0" role="button" aria-label="Go to projects">
-          <rect class="mask" x="596" y="412" width="92" height="96"/>
-          <g class="sym">
-            <path d="M606 418 L606 502 L684 460 Z" class="fillable"/>
-          </g>
-          <circle class="halo" cx="640" cy="460" r="56"/>
-          <text class="ref" x="640" y="380">U1</text>
-          <text class="val" x="640" y="402">gain</text>
-          <text class="nm" x="640" y="530">Projects</text>
+        <g class="part" data-sec="2">
+          <rect class="mask" x="1168" y="548" width="64" height="164"/>
+          <path d="M1200 548 a22 22 0 0 1 0 40 a22 22 0 0 1 0 40 a22 22 0 0 1 0 40 a22 22 0 0 1 0 40"/>
+          <text class="ref" x="1252" y="620">L1</text>
+          <text class="val" x="1252" y="646">10 mH</text>
+        </g>
+        <g class="part" data-sec="2">
+          <rect class="mask" x="1164" y="890" width="72" height="140"/>
+          <path d="M1200 890 l-16 10 l32 20 l-32 20 l32 20 l-32 20 l16 10"/>
+          <text class="ref" x="1252" y="950">R4</text>
+          <text class="val" x="1252" y="976">2k0</text>
+        </g>
+        <g class="part" data-sec="2">
+          <rect class="mask" x="1270" y="992" width="100" height="60"/>
+          <path d="M1272 1000 H1368 M1272 1044 H1368"/>
+          <text class="ref" x="1386" y="1014">C1</text>
+          <text class="val" x="1386" y="1040">100 nF</text>
         </g>
 
-        <g class="comp" id="c4" data-x="1000" data-y="600" tabindex="0" role="button" aria-label="Go to the live filter">
-          <rect class="mask" x="952" y="572" width="96" height="56"/>
-          <g class="sym">
-            <path d="M956 600 l10 -16 l15 32 l15 -32 l15 32 l15 -32 l10 16"/>
-            <path d="M1000 646 L992 632 L1008 632 Z" class="fillable"/>
-            <path d="M1000 668 V646"/>
-          </g>
-          <circle class="halo" cx="1000" cy="600" r="48"/>
-          <text class="ref" x="1000" y="528">RC1</text>
-          <text class="val" x="1000" y="550">variable</text>
-          <text class="nm" x="1000" y="700">Live filter</text>
+        <g class="part" data-sec="3" data-branch="a">
+          <rect class="mask" x="1496" y="548" width="128" height="184"/>
+          <path class="fillable" d="M1510 556 L1510 724 L1620 640 Z"/>
+          <text class="pin" x="1528" y="600">+</text>
+          <text class="pin" x="1528" y="690">&#8722;</text>
+          <text class="ref" x="1466" y="520">U1</text>
+        </g>
+        <g class="part" data-sec="3" data-branch="b">
+          <rect class="mask" x="1736" y="548" width="128" height="184"/>
+          <path class="fillable" d="M1750 556 H1800 a84 84 0 0 1 0 168 H1750 Z"/>
+          <path d="M1738 556 a84 84 0 0 1 0 168"/>
+          <text class="ref" x="1878" y="520">U2</text>
+          <text class="val" x="1878" y="546">XOR</text>
         </g>
 
-        <g class="comp" id="c5" data-x="700" data-y="600" tabindex="0" role="button" aria-label="Go to contact">
-          <rect class="mask" x="662" y="566" width="76" height="68"/>
-          <g class="sym">
-            <path d="M676 572 L676 628 L716 600 Z" class="fillable"/>
-            <path d="M716 572 V628"/>
-            <path d="M688 560 l16 -16 M704 560 l16 -16"/>
-          </g>
-          <circle class="halo" cx="700" cy="600" r="48"/>
-          <text class="ref" x="806" y="578">D1</text>
-          <text class="nm" x="700" y="658">Contact</text>
+        <g class="part" data-sec="4">
+          <rect class="mask" x="2124" y="550" width="72" height="140"/>
+          <path d="M2160 550 l-16 10 l32 20 l-32 20 l32 20 l-32 20 l16 10"/>
+          <text class="ref" x="2076" y="610">R3</text>
+          <text class="val" x="2076" y="636">330</text>
+        </g>
+        <g class="part led" data-sec="4" id="led">
+          <rect class="mask" x="2104" y="810" width="112" height="120"/>
+          <path class="fillable" d="M2112 826 L2208 826 L2160 910 Z"/>
+          <path d="M2112 918 H2208"/>
+          <path class="beam" d="M2228 846 l26 -22 M2228 886 l26 -22"/>
+          <text class="ref" x="2250" y="906">D1</text>
+        </g>
+      </g>
+
+      <g id="switches">
+        <g class="sw" id="sw1" data-sec="0" data-kind="h" tabindex="0" role="switch" aria-checked="false" aria-label="Main breaker SW1">
+          <rect class="hit" x="356" y="196" width="128" height="128"/>
+          <circle class="term" cx="380" cy="260" r="7"/>
+          <circle class="term" cx="460" cy="260" r="7"/>
+          <path class="lever" d="M380 260 H460"/>
+          <text class="ref" x="420" y="196">SW1</text>
+          <text class="val" x="420" y="340">main</text>
         </g>
 
-        <circle id="pulse" cx="140" cy="180" r="7"/>
-      </svg>
+        <g class="sw" id="sw2" data-sec="1" data-kind="v" tabindex="0" role="switch" aria-checked="false" aria-label="Branch switch SW2, about">
+          <rect class="hit" x="656" y="306" width="128" height="128"/>
+          <circle class="term" cx="720" cy="330" r="7"/>
+          <circle class="term" cx="720" cy="410" r="7"/>
+          <path class="lever" d="M720 330 V410"/>
+          <text class="ref" x="648" y="336" text-anchor="end">SW2</text>
+        </g>
 
-      <div class="panels" id="panels">
+        <g class="sw" id="sw3" data-sec="2" data-kind="v" tabindex="0" role="switch" aria-checked="false" aria-label="Branch switch SW3, experience">
+          <rect class="hit" x="1136" y="306" width="128" height="128"/>
+          <circle class="term" cx="1200" cy="330" r="7"/>
+          <circle class="term" cx="1200" cy="410" r="7"/>
+          <path class="lever" d="M1200 330 V410"/>
+          <text class="ref" x="1128" y="336" text-anchor="end">SW3</text>
+        </g>
 
-        <article class="panel is-on" data-i="0">
-          <div class="p-ref">V1 &nbsp;·&nbsp; source</div>
-          <h1 class="p-h1">Ahmad<br>Aldirieh</h1>
-          <p class="p-body">Electrical Engineering at Waterloo. Enclosure and power distribution design at Rittal.</p>
-          <p class="p-hint">Scroll to trace the signal →</p>
-        </article>
+        <g class="sw spdt" id="sw4" data-sec="3" tabindex="0" role="switch" aria-checked="false" aria-label="Selector SW4, choose hardware or software branch">
+          <rect class="hit" x="1600" y="300" width="160" height="160"/>
+          <circle class="term" cx="1680" cy="340" r="7"/>
+          <circle class="term" cx="1560" cy="420" r="7"/>
+          <circle class="term" cx="1800" cy="420" r="7"/>
+          <path class="lever" d="M1680 340 L1680 484"/>
+          <text class="ref" x="1680" y="300" text-anchor="middle">SW4</text>
+          <text class="val" x="1680" y="516">centre-off</text>
+        </g>
 
-        <article class="panel" data-i="1">
-          <div class="p-ref">R1 &nbsp;·&nbsp; 4k7</div>
-          <h2 class="p-h2">About</h2>
-          <p class="p-body">I work both sides of the stack — schematics in EPLAN and boards in Altium on one side, code and ML on the other. BASc Electrical Engineering at Waterloo, expected 2030.</p>
-          <p class="p-body">Outside of it: training for a marathon, lifting (around an 850&nbsp;lb total), travelling whenever a term break allows, and losing chess games at roughly an 800 rating. Barcelona supporter.</p>
-        </article>
+        <g class="sw" id="sw5" data-sec="4" data-kind="v" tabindex="0" role="switch" aria-checked="false" aria-label="Branch switch SW5, contact">
+          <rect class="hit" x="2096" y="306" width="128" height="128"/>
+          <circle class="term" cx="2160" cy="330" r="7"/>
+          <circle class="term" cx="2160" cy="410" r="7"/>
+          <path class="lever" d="M2160 330 V410"/>
+          <text class="ref" x="2088" y="336" text-anchor="end">SW5</text>
+        </g>
+      </g>
 
-        <article class="panel" data-i="2">
-          <div class="p-ref">C1 &nbsp;·&nbsp; 100 &#181;F</div>
-          <h2 class="p-h2">Experience</h2>
+      <g id="labels" class="sym">
+        <text class="nm" x="720" y="1210">ABOUT</text>
+        <text class="nm" x="1200" y="1210">EXPERIENCE</text>
+        <text class="nm" x="1680" y="1210">PROJECTS</text>
+        <text class="nm" x="2160" y="1210">CONTACT</text>
+      </g>
+    </svg>
+
+    <div class="pages" id="pages">
+
+      <article class="page on" data-sec="0">
+        <div class="ph"><span>V1 · source</span><span>sheet 1/5</span></div>
+        <div class="pb">
+          <h1 class="h1">Ahmad<br>Aldirieh</h1>
+          <p class="p">Electrical Engineering at Waterloo. Enclosure and power distribution design at Rittal.</p>
+          <p class="cue" id="cue">Close <b>SW1</b> to energize the bus →</p>
+        </div>
+      </article>
+
+      <article class="page" data-sec="1">
+        <div class="ph"><span>R1 ∥ R2 · 5k0</span><span>sheet 2/5</span></div>
+        <div class="pb">
+          <h2 class="h2">About</h2>
+          <p class="p">I work both sides of the stack — schematics in EPLAN and boards in Altium on one side, code and ML on the other. BASc Electrical Engineering, expected 2030.</p>
+          <p class="p">Outside it: training for a marathon, lifting at around an 850&nbsp;lb total, travelling on term breaks, and losing chess games at roughly 800. Barcelona supporter.</p>
+          <p class="note">Two 10k legs in parallel — redundant paths, half the resistance.</p>
+        </div>
+      </article>
+
+      <article class="page" data-sec="2">
+        <div class="ph"><span>L1 · 10 mH</span><span>sheet 3/5</span></div>
+        <div class="pb">
+          <h2 class="h2">Experience</h2>
           <ul class="rows">
-            <li><b>Electrical Engineering Technician</b><span>Rittal Limited Canada</span><i>2026 — present</i></li>
-            <li><b>Control Systems Hardware Design</b><span>ATS Corporation</span><i>Jan — May 2026</i></li>
-            <li><b>Electrical Subsystem Member</b><span>UW Formula Electric</span><i>2025 — 2026</i></li>
-            <li><b>Student Researcher</b><span>Dr. Eugene Li's lab</span><i>2024 — 2025</i></li>
+            <li><b>Electrical Engineering Technician</b><span>Rittal Limited Canada — Energy &amp; Power</span><i>2026 —</i></li>
+            <li><b>Control Systems Hardware Design</b><span>ATS Corporation</span><i>Jan–May 2026</i></li>
+            <li><b>Electrical Subsystem Member</b><span>UW Formula Electric</span><i>2025–26</i></li>
+            <li><b>Student Researcher</b><span>Dr. Eugene Li's lab</span><i>2024–25</i></li>
           </ul>
-        </article>
-
-        <article class="panel" data-i="3">
-          <div class="p-ref">U1 &nbsp;·&nbsp; gain stage</div>
-          <h2 class="p-h2">Projects</h2>
-          <p class="p-note">Enclosure designs in progress — drawings pending release.</p>
-          <div class="xrefs">
-            <a class="xref" href="project-firefighter.html">Inferno-1400<span>&#8594; /2.A1</span></a>
-            <a class="xref" href="project-hrvita.html">HRVita<span>&#8594; /2.B3</span></a>
-            <a class="xref" href="project-frenzyflyer.html">Frenzy Flyer<span>&#8594; /2.C2</span></a>
-            <a class="xref" href="project-sumo.html">Sumo Robot<span>&#8594; /2.D4</span></a>
-            <a class="xref" href="project-linefollower.html">Line Follower<span>&#8594; /2.D6</span></a>
-          </div>
-        </article>
-
-        <article class="panel" data-i="4">
-          <div class="p-ref">RC1 &nbsp;·&nbsp; low-pass</div>
-          <h2 class="p-h2">Live filter</h2>
-          <p class="p-body p-tight">A first-order RC low-pass, solved in the browser. Move R and C, watch the corner move.</p>
-
-          <div class="ctl">
-            <label for="rc-r">R</label>
-            <input type="range" id="rc-r" min="0" max="300" value="160" step="1">
-            <output id="rc-rv">4.7 k&#8486;</output>
-          </div>
-          <div class="ctl">
-            <label for="rc-c">C</label>
-            <input type="range" id="rc-c" min="0" max="300" value="211" step="1">
-            <output id="rc-cv">33 nF</output>
-          </div>
-
-          <canvas id="rc-plot" width="760" height="300" aria-label="Magnitude response of the filter"></canvas>
-
-          <p class="rc-read">f<sub>c</sub> = 1 / 2&#960;RC = <b id="rc-fc">1.03 kHz</b></p>
-        </article>
-
-        <article class="panel" data-i="5">
-          <div class="p-ref">D1 &nbsp;·&nbsp; output</div>
-          <h2 class="p-h2">Contact</h2>
-          <p class="p-body p-tight">Signal reaches the load. Looking for software-focused co-op terms.</p>
-          <div class="p-actions">
-            <a href="mailto:a2aldiri@uwaterloo.ca" class="btn-main">Send an email ↗</a>
-            <a href="http://linkedin.com/in/ahmad-dirieh" target="_blank" rel="noopener" class="btn-ghost">LinkedIn ↗</a>
-            <a href="https://github.com/ahmadAldirieh" target="_blank" rel="noopener" class="btn-ghost">GitHub ↗</a>
-          </div>
-        </article>
-
-      </div>
-
-      <div class="tblock" aria-hidden="true">
-        <div class="tb-row">
-          <div class="tb-cell"><span>drawn by</span><b>A. ALDIRIEH</b></div>
-          <div class="tb-cell"><span>title</span><b id="tb-title">IDENTITY</b></div>
+          <p class="note">C1 shunts to ground — no steady current through it, which is the point of a decoupling cap.</p>
         </div>
-        <div class="tb-row">
-          <div class="tb-cell"><span>sheet</span><b id="tb-sheet">1/6</b></div>
-          <div class="tb-cell"><span>rev</span><b>03</b></div>
-          <div class="tb-cell"><span>scale</span><b id="tb-scale">1:1</b></div>
-        </div>
-      </div>
+      </article>
 
-      <div class="rail" id="rail" aria-hidden="true"></div>
+      <article class="page" data-sec="3">
+        <div class="ph"><span id="p3ref">SW4 · selector</span><span>sheet 4/5</span></div>
+        <div class="pb">
+          <h2 class="h2">Projects</h2>
+          <p class="cue">Throw <b>SW4</b> to pick a branch.</p>
+          <div class="branch" data-branch="a">
+            <p class="note">U1 — hardware branch</p>
+            <div class="xrefs">
+              <a class="xref" href="project-firefighter.html">Inferno-1400<span>→ /2.A1</span></a>
+              <a class="xref" href="project-sumo.html">Sumo Robot<span>→ /2.D4</span></a>
+              <a class="xref" href="project-linefollower.html">Line Follower<span>→ /2.D6</span></a>
+              <a class="xref muted">Enclosure designs<span>pending release</span></a>
+            </div>
+          </div>
+          <div class="branch" data-branch="b" hidden>
+            <p class="note">U2 — software branch</p>
+            <div class="xrefs">
+              <a class="xref" href="project-hrvita.html">HRVita<span>→ /2.B3</span></a>
+              <a class="xref" href="project-frenzyflyer.html">Frenzy Flyer<span>→ /2.C2</span></a>
+              <a class="xref muted">CNC RUL model<span>research</span></a>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="page" data-sec="4">
+        <div class="ph"><span>D1 · output</span><span>sheet 5/5</span></div>
+        <div class="pb">
+          <h2 class="h2">Contact</h2>
+          <p class="p">Current reaches the load. Looking for software-focused co-op terms.</p>
+          <div class="acts">
+            <a href="mailto:a2aldiri@uwaterloo.ca" class="btn">Send an email ↗</a>
+            <a href="http://linkedin.com/in/ahmad-dirieh" target="_blank" rel="noopener" class="btn ghost">LinkedIn ↗</a>
+            <a href="https://github.com/ahmadAldirieh" target="_blank" rel="noopener" class="btn ghost">GitHub ↗</a>
+          </div>
+        </div>
+      </article>
 
     </div>
-  </div>
 
-  <noscript>
-    <p style="padding:6rem 2rem;text-align:center">This page needs JavaScript. <a href="plain.html" style="color:var(--accent)">Use the plain version instead.</a></p>
-  </noscript>
+    <div class="tblock">
+      <div class="tr">
+        <div class="tc"><span>drawn by</span><b>A. ALDIRIEH</b></div>
+        <div class="tc"><span>title</span><b id="tbT">SOURCE</b></div>
+      </div>
+      <div class="tr">
+        <div class="tc"><span>sheet</span><b id="tbS">1/5</b></div>
+        <div class="tc"><span>rev</span><b>04</b></div>
+        <div class="tc"><span>load</span><b id="tbL">0 mA</b></div>
+      </div>
+    </div>
 
-  <script src="lab.js"></script>
+    <button class="reset" id="reset" hidden>Open all switches</button>
+  </main>
+
+  <noscript><p class="ns">This page needs JavaScript to run the circuit.</p></noscript>
+
+  <script src="sheet.js"></script>
 </body>
 </html>

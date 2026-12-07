@@ -1,14 +1,9 @@
 document.getElementById('yr').textContent = new Date().getFullYear();
 
 // ── THEME ──
-const themeBtn = document.getElementById('theme-btn');
-const saved = localStorage.getItem('theme') || 'dark';
-document.documentElement.setAttribute('data-theme', saved);
-themeBtn.addEventListener('click', () => {
-  const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-  document.documentElement.setAttribute('data-theme', next);
-  localStorage.setItem('theme', next);
-});
+// Dark only. The light palette was dropped; the toggle is hidden in CSS.
+document.documentElement.setAttribute('data-theme', 'dark');
+localStorage.removeItem('theme');
 
 // ── MOBILE NAV ──
 const burger = document.getElementById('burger');
