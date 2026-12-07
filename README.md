@@ -40,9 +40,12 @@ switch and its own ground:
 | Branch | Parts | Section | Behaviour |
 |---|---|---|---|
 | 1 | `R1 ∥ R2`, 10k each | About | 4.8 mA total, splitting 2.4 mA per leg |
-| 2 | `R4` 2k0, `C1` 470 µF | Experience | charges with τ = 0.94 s; current decays to zero |
+| 2 | `R4` 2k0, `R6` 2k0, `C1` 470 µF across `R6` | Experience | steady 6 mA; `C1` charges to 12 V with τ = 0.47 s |
 | 3 | `R5` pot, `U1`, `Rf`/`Rg` | Projects | non-inverting amp, ×3, clips at the rail |
 | 4 | `R3` 330R, `D1` LED | Contact | 66.7 mA, LED lights |
+
+The bus is energized by soldering the joint at `V1`: drag a wire across
+the gap between the two terminals and the joint takes, with sparks.
 
 Every value on the sheet is used. Branch currents come from the drawn
 components, the title block totals them, and the speed of the current
@@ -54,13 +57,24 @@ current**: with the bus live and all branches open the rails glow but
 nothing flows. Resistor zigzags are part of the conductor, so current
 travels through the bends rather than past a symbol.
 
-Three details worth keeping right if the circuit is edited:
+Details worth keeping right if the circuit is edited:
 
-- `C1` is in series to ground, so branch 2 conducts only while charging.
-  That is what a capacitor does on DC, and the meters show it.
-- `U1` is drawn with its supply pins fed from the branch, not floating.
+- `C1` sits across `R6`, not in series with the branch. In series it
+  would block DC and the branch would stop conducting once charged.
+- `U1`'s supply rails are omitted from the drawing, as they usually are
+  on a signal sheet; its current still comes from the branch.
 - The op-amp output saturates below the rail. Push the pot past 7.3 V
   in and the readout clips instead of reporting an impossible voltage.
+- Electrons run from negative to positive, so the dash animation runs
+  against the direction each path is authored in.
+
+## Reading it
+
+Each section opens a full sheet over the drawing — about, experience,
+projects with photographs, contact. Scroll to the end of a sheet and
+one more nudge moves to the next section, closing that branch's switch
+on the way. Sheets minimize to a title bar, and the instrument rail on
+the right carries every voltage and current so the sheets stay prose.
 
 ## Features
 

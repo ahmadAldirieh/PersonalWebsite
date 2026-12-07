@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Ahmad Aldirieh — Electrical Engineering at Waterloo. Enclosure and power distribution design at Rittal. A portfolio wired as a live schematic.">
+  <meta name="description" content="Ahmad Aldirieh — Electrical Engineering at Waterloo. Enclosure and power distribution design at Rittal. Portfolio wired as a live schematic.">
   <title>Ahmad Aldirieh</title>
   <link rel="canonical" href="https://ahmadaldirieh.com/">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://ahmadaldirieh.com/">
   <meta property="og:title" content="Ahmad Aldirieh — Electrical Engineering">
-  <meta property="og:description" content="EE at Waterloo. Enclosure and power distribution design at Rittal. Connect the battery and read the circuit.">
+  <meta property="og:description" content="EE at Waterloo. Enclosure and power distribution design at Rittal. Solder the joint and read the circuit.">
   <meta name="twitter:card" content="summary">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -21,6 +21,12 @@
 
   <header class="nav">
     <a href="#" class="logo" id="home">AA</a>
+    <nav class="jump" id="jump">
+      <button data-go="1">About</button>
+      <button data-go="2">Experience</button>
+      <button data-go="3">Projects</button>
+      <button data-go="4">Contact</button>
+    </nav>
     <div class="nav-right">
       <span class="pwr" id="pwr">● BUS DEAD</span>
       <a href="resume.pdf" target="_blank" rel="noopener" class="nlink">Resume ↗</a>
@@ -31,56 +37,50 @@
 
     <svg id="sheet" viewBox="0 0 2000 1200" preserveAspectRatio="xMidYMid meet">
       <defs>
-        <pattern id="dots" width="50" height="50" patternUnits="userSpaceOnUse">
-          <circle cx="0" cy="0" r="1.6" fill="#1b3f33"/>
+        <pattern id="dotgrid" width="50" height="50" patternUnits="userSpaceOnUse">
+          <circle cx="0" cy="0" r="1.5" fill="#17382c"/>
         </pattern>
         <pattern id="coarse" width="250" height="250" patternUnits="userSpaceOnUse">
-          <rect width="250" height="250" fill="url(#dots)"/>
-          <circle cx="0" cy="0" r="2.6" fill="#2a5e4b"/>
+          <rect width="250" height="250" fill="url(#dotgrid)"/>
+          <circle cx="0" cy="0" r="2.6" fill="#28594a"/>
         </pattern>
       </defs>
 
       <rect class="bgfill" x="-3000" y="-3000" width="9000" height="7000" fill="url(#coarse)"/>
 
       <g id="wires">
-        <!-- battery feed, with the link that starts everything -->
         <path class="w" data-net="bat" d="M180 240 V380"/>
         <path class="w" data-net="bat" d="M180 440 V600"/>
         <path class="w" data-net="bat" d="M180 700 V980"/>
 
-        <!-- bus -->
         <path class="w" data-net="bus0" d="M180 240 H620"/>
-        <path class="w" data-net="bus1" d="M620 240 H1020"/>
-        <path class="w" data-net="bus2" d="M1020 240 H1420"/>
-        <path class="w" data-net="bus3" d="M1420 240 H1800"/>
+        <path class="w" data-net="bus1" d="M620 240 H1000"/>
+        <path class="w" data-net="bus2" d="M1000 240 H1420"/>
+        <path class="w" data-net="bus3" d="M1420 240 H1850"/>
 
-        <!-- branch 1 — R1 ∥ R2 -->
         <path class="w" data-net="b1" d="M620 240 V330"/>
         <path class="w" data-net="b1" d="M620 410 V500"/>
         <path class="w" data-net="b1a" d="M620 500 H520 V560 L520 576 L496 590 L544 618 L496 646 L544 674 L496 702 L520 716 L520 760 V820 H620"/>
         <path class="w" data-net="b1b" d="M620 500 H720 V560 L720 576 L696 590 L744 618 L696 646 L744 674 L696 702 L720 716 L720 760 V820 H620"/>
         <path class="w" data-net="b1" d="M620 820 V980"/>
 
-        <!-- branch 2 — R4 then C1 to ground -->
-        <path class="w" data-net="b2" d="M1020 240 V330"/>
-        <path class="w" data-net="b2" d="M1020 410 V520 L1020 536 L996 550 L1044 578 L996 606 L1044 634 L996 662 L1020 676 L1020 720 V830"/>
-        <path class="w nf" data-net="b2c" d="M1020 874 V980"/>
+        <path class="w" data-net="b2" d="M1000 240 V330"/>
+        <path class="w" data-net="b2" d="M1000 410 V520 L1000 536 L976 550 L1024 578 L976 606 L1024 634 L976 662 L1000 676 L1000 700 V720"/>
+        <path class="w" data-net="b2r" d="M1000 720 V760 L1000 776 L976 790 L1024 818 L976 846 L1024 874 L976 902 L1000 916 L1000 940 V980"/>
+        <path class="w nf" data-net="b2c" d="M1000 720 H1120 V836"/>
+        <path class="w nf" data-net="b2c" d="M1120 880 V980"/>
 
-        <!-- branch 3 — op-amp amplifier -->
         <path class="w" data-net="b3" d="M1420 240 V330"/>
         <path class="w" data-net="b3" d="M1420 410 V470"/>
-        <path class="w" data-net="b3" d="M1300 470 H1550"/>
-        <path class="w" data-net="b3" d="M1550 470 V560"/>
-        <path class="w" data-net="b3" d="M1550 720 V980"/>
-        <path class="w" data-net="b3p" d="M1300 470 V520 L1300 536 L1276 550 L1324 578 L1276 606 L1324 634 L1276 662 L1300 676 L1300 720 V980"/>
-        <path class="w nf" data-net="b3w" id="wiper" d="M1332 620 H1400 V590 H1480"/>
-        <path class="w nf" data-net="b3f" d="M1620 640 H1700 V840 L1684 840 L1670 862 L1642 818 L1614 862 L1586 818 L1558 862 L1544 840 L1540 840 V690 H1480"/>
-        <path class="w nf" data-net="b3g" d="M1480 690 H1460 V760 L1460 776 L1436 790 L1484 818 L1436 846 L1484 874 L1436 902 L1460 916 L1460 930 V980"/>
+        <path class="w" data-net="b3" d="M1420 470 H1260"/>
+        <path class="w" data-net="b3p" d="M1260 470 V520 L1260 536 L1236 550 L1284 578 L1236 606 L1284 634 L1236 662 L1260 676 L1260 720 V980"/>
+        <path class="w nf" data-net="b3w" id="wiper" d="M1292 620 H1350 V600 H1460"/>
+        <path class="w nf" data-net="b3f" d="M1600 640 H1680 V500 L1664 500 L1650 478 L1622 522 L1594 478 L1566 522 L1538 478 L1524 500 L1520 500 H1400 V680"/>
+        <path class="w nf" data-net="b3g" d="M1460 680 H1400 V760 L1400 776 L1376 790 L1424 818 L1376 846 L1424 874 L1376 902 L1400 916 L1400 940 V980"/>
 
-        <!-- branch 4 — R3 and the LED -->
-        <path class="w" data-net="b4" d="M1800 240 V330"/>
-        <path class="w" data-net="b4" d="M1800 410 V520 L1800 536 L1776 550 L1824 578 L1776 606 L1824 634 L1776 662 L1800 676 L1800 720 V800"/>
-        <path class="w" data-net="b4" d="M1800 888 V980"/>
+        <path class="w" data-net="b4" d="M1850 240 V330"/>
+        <path class="w" data-net="b4" d="M1850 410 V520 L1850 536 L1826 550 L1874 578 L1826 606 L1874 634 L1826 662 L1850 676 L1850 720 V800"/>
+        <path class="w" data-net="b4" d="M1850 888 V980"/>
       </g>
 
       <g id="hot"></g>
@@ -88,221 +88,346 @@
 
       <g class="sym" id="symbols">
 
-        <g class="part bat" id="battery" data-sec="0" tabindex="0" role="button" aria-label="Connect the battery">
-          <rect class="hit" x="90" y="350" width="180" height="400"/>
-          <circle class="term" cx="180" cy="380" r="7"/>
-          <circle class="term" cx="180" cy="440" r="7"/>
-          <path class="link" d="M180 380 V440"/>
-          <text class="hint" id="batHint" x="256" y="416">connect →</text>
+        <g class="part bat" id="battery" data-sec="0">
+          <circle class="term" id="tA" cx="180" cy="380" r="9"/>
+          <circle class="term" id="tB" cx="180" cy="440" r="9"/>
+          <path class="joint" id="joint" d="M180 380 V440"/>
+          <g id="sparks"></g>
+          <text class="hint" id="batHint" x="248" y="416">drag to solder →</text>
           <rect class="mask" x="128" y="592" width="104" height="116"/>
           <path d="M120 612 H240 M146 638 H214 M120 664 H240 M146 690 H214"/>
-          <text class="ref" x="262" y="636">V1</text>
-          <text class="val" x="262" y="662">24 V</text>
+          <text class="ref" x="258" y="636">V1</text>
+          <text class="val" x="258" y="662">24 V</text>
         </g>
 
         <g class="part" data-sec="1">
-          <text class="ref" x="462" y="636">R1</text>
-          <text class="val" x="462" y="662">10k</text>
-          <text class="ref" x="778" y="636">R2</text>
-          <text class="val" x="778" y="662">10k</text>
-          <text class="nm" x="620" y="1096">ABOUT</text>
+          <text class="ref" x="458" y="636">R1</text><text class="val" x="458" y="662">10k</text>
+          <text class="ref" x="778" y="636">R2</text><text class="val" x="778" y="662">10k</text>
+          <text class="nm" x="620" y="1070">ABOUT</text>
         </g>
 
         <g class="part" data-sec="2">
-          <text class="ref" x="1070" y="596">R4</text>
-          <text class="val" x="1070" y="622">2k0</text>
-          <rect class="mask" x="962" y="822" width="116" height="60"/>
-          <path d="M964 830 H1076 M964 874 H1076"/>
-          <text class="ref" x="1094" y="844">C1</text>
-          <text class="val" x="1094" y="870">470 µF</text>
-          <text class="nm" x="1020" y="1096">EXPERIENCE</text>
+          <text class="ref" x="1050" y="596">R4</text><text class="val" x="1050" y="622">2k0</text>
+          <text class="ref" x="900" y="836">R6</text><text class="val" x="900" y="862">2k0</text>
+          <rect class="mask" x="1062" y="828" width="116" height="60"/>
+          <path d="M1064 836 H1176 M1064 880 H1176"/>
+          <text class="ref" x="1194" y="850">C1</text><text class="val" x="1194" y="876">470 µF</text>
+          <text class="nm" x="1000" y="1070">EXPERIENCE</text>
         </g>
 
         <g class="part" data-sec="3">
-          <text class="ref" x="1218" y="596">R5</text>
-          <text class="val" x="1218" y="622">10k pot</text>
-          <path class="wiperArrow" id="warr" d="M1356 620 L1332 608 L1332 632 Z"/>
-          <rect class="mask" x="1466" y="548" width="168" height="184"/>
-          <path class="fillable" d="M1480 560 L1480 720 L1620 640 Z"/>
-          <text class="pin" x="1502" y="600">+</text>
-          <text class="pin" x="1502" y="700">−</text>
-          <text class="ref" x="1510" y="540">U1</text>
-          <text class="val" x="1664" y="614">Vout</text>
-          <text class="ref" x="1596" y="904">Rf</text>
-          <text class="val" x="1596" y="930">20k</text>
-          <text class="ref" x="1374" y="846">Rg</text>
-          <text class="val" x="1374" y="872">10k</text>
-          <text class="nm" x="1420" y="1096">PROJECTS</text>
+          <text class="ref" x="1178" y="596">R5</text><text class="val" x="1178" y="622">10k</text>
+          <path class="wiperArrow" id="warr" d="M1316 620 L1292 608 L1292 632 Z"/>
+          <rect class="mask" x="1448" y="548" width="164" height="184"/>
+          <path class="fillable" d="M1460 560 L1460 720 L1600 640 Z"/>
+          <text class="pin" x="1482" y="610">+</text>
+          <text class="pin" x="1482" y="692">−</text>
+          <text class="ref" x="1490" y="540">U1</text>
+          <text class="val" x="1620" y="616">Vout</text>
+          <text class="ref" x="1576" y="462">Rf</text><text class="val" x="1576" y="488">20k</text>
+          <text class="ref" x="1314" y="846">Rg</text><text class="val" x="1314" y="872">10k</text>
+          <circle class="dot" cx="1400" cy="680" r="7"/>
+          <text class="nm" x="1420" y="1070">PROJECTS</text>
+          <text class="note" x="1420" y="1104">supply rails omitted</text>
         </g>
 
         <g class="part led" id="led" data-sec="4">
-          <text class="ref" x="1850" y="596">R3</text>
-          <text class="val" x="1850" y="622">330</text>
-          <rect class="mask" x="1744" y="792" width="112" height="104"/>
-          <path class="fillable" d="M1752 802 L1848 802 L1800 884 Z"/>
-          <path d="M1752 888 H1848"/>
-          <path class="beam" d="M1866 818 l26 -22 M1866 858 l26 -22"/>
-          <text class="ref" x="1900" y="880">D1</text>
-          <text class="nm" x="1800" y="1096">CONTACT</text>
+          <text class="ref" x="1900" y="596">R3</text><text class="val" x="1900" y="622">330</text>
+          <rect class="mask" x="1794" y="792" width="112" height="104"/>
+          <g class="glow">
+            <path class="fillable" d="M1802 802 L1898 802 L1850 884 Z"/>
+            <path d="M1802 888 H1898"/>
+            <path class="beam" d="M1916 818 l26 -22 M1916 858 l26 -22"/>
+          </g>
+          <text class="ref" x="1950" y="880">D1</text>
+          <text class="nm" x="1850" y="1070">CONTACT</text>
         </g>
 
         <g class="gnds">
           <g class="gnd" data-net="bat"><path d="M144 980 H216 M158 1002 H202 M172 1024 H188"/></g>
           <g class="gnd" data-net="b1"><path d="M584 980 H656 M598 1002 H642 M612 1024 H628"/></g>
-          <g class="gnd" data-net="b2c"><path d="M984 980 H1056 M998 1002 H1042 M1012 1024 H1028"/></g>
-          <g class="gnd" data-net="b3p"><path d="M1264 980 H1336 M1278 1002 H1322 M1292 1024 H1308"/></g>
-          <g class="gnd" data-net="b3g"><path d="M1424 980 H1496 M1438 1002 H1482 M1452 1024 H1468"/></g>
-          <g class="gnd" data-net="b3"><path d="M1514 980 H1586 M1528 1002 H1572 M1542 1024 H1558"/></g>
-          <g class="gnd" data-net="b4"><path d="M1764 980 H1836 M1778 1002 H1822 M1792 1024 H1808"/></g>
+          <g class="gnd" data-net="b2r"><path d="M964 980 H1036 M978 1002 H1022 M992 1024 H1008"/></g>
+          <g class="gnd" data-net="b2c"><path d="M1084 980 H1156 M1098 1002 H1142 M1112 1024 H1128"/></g>
+          <g class="gnd" data-net="b3p"><path d="M1224 980 H1296 M1238 1002 H1282 M1252 1024 H1268"/></g>
+          <g class="gnd" data-net="b3g"><path d="M1364 980 H1436 M1378 1002 H1422 M1392 1024 H1408"/></g>
+          <g class="gnd" data-net="b4"><path d="M1814 980 H1886 M1828 1002 H1872 M1842 1024 H1858"/></g>
+        </g>
+
+        <g class="juncs">
+          <circle class="dot" cx="620" cy="240" r="7"/>
+          <circle class="dot" cx="1000" cy="240" r="7"/>
+          <circle class="dot" cx="1420" cy="240" r="7"/>
+          <circle class="dot" cx="620" cy="500" r="7"/>
+          <circle class="dot" cx="620" cy="820" r="7"/>
+          <circle class="dot" cx="1000" cy="720" r="7"/>
         </g>
       </g>
 
       <g id="switches">
         <g class="sw" id="sw1" data-sec="1" tabindex="0" role="switch" aria-checked="false" aria-label="SW1, about branch">
           <rect class="hit" x="556" y="306" width="128" height="128"/>
-          <circle class="term" cx="620" cy="330" r="7"/>
-          <circle class="term" cx="620" cy="410" r="7"/>
+          <circle class="term" cx="620" cy="330" r="7"/><circle class="term" cx="620" cy="410" r="7"/>
           <path class="lever" d="M620 330 V410"/>
           <text class="ref" x="548" y="336" text-anchor="end">SW1</text>
         </g>
         <g class="sw" id="sw2" data-sec="2" tabindex="0" role="switch" aria-checked="false" aria-label="SW2, experience branch">
-          <rect class="hit" x="956" y="306" width="128" height="128"/>
-          <circle class="term" cx="1020" cy="330" r="7"/>
-          <circle class="term" cx="1020" cy="410" r="7"/>
-          <path class="lever" d="M1020 330 V410"/>
-          <text class="ref" x="948" y="336" text-anchor="end">SW2</text>
+          <rect class="hit" x="936" y="306" width="128" height="128"/>
+          <circle class="term" cx="1000" cy="330" r="7"/><circle class="term" cx="1000" cy="410" r="7"/>
+          <path class="lever" d="M1000 330 V410"/>
+          <text class="ref" x="928" y="336" text-anchor="end">SW2</text>
         </g>
         <g class="sw" id="sw3" data-sec="3" tabindex="0" role="switch" aria-checked="false" aria-label="SW3, projects branch">
           <rect class="hit" x="1356" y="306" width="128" height="128"/>
-          <circle class="term" cx="1420" cy="330" r="7"/>
-          <circle class="term" cx="1420" cy="410" r="7"/>
+          <circle class="term" cx="1420" cy="330" r="7"/><circle class="term" cx="1420" cy="410" r="7"/>
           <path class="lever" d="M1420 330 V410"/>
           <text class="ref" x="1348" y="336" text-anchor="end">SW3</text>
         </g>
         <g class="sw" id="sw4" data-sec="4" tabindex="0" role="switch" aria-checked="false" aria-label="SW4, contact branch">
-          <rect class="hit" x="1736" y="306" width="128" height="128"/>
-          <circle class="term" cx="1800" cy="330" r="7"/>
-          <circle class="term" cx="1800" cy="410" r="7"/>
-          <path class="lever" d="M1800 330 V410"/>
-          <text class="ref" x="1728" y="336" text-anchor="end">SW4</text>
+          <rect class="hit" x="1786" y="306" width="128" height="128"/>
+          <circle class="term" cx="1850" cy="330" r="7"/><circle class="term" cx="1850" cy="410" r="7"/>
+          <path class="lever" d="M1850 330 V410"/>
+          <text class="ref" x="1778" y="336" text-anchor="end">SW4</text>
         </g>
+      </g>
+
+      <path id="rubber" class="rubber" d=""/>
+
+      <g id="iron" class="iron" aria-hidden="true">
+        <path class="ironBody" d="M34 2 L46 14 L22 38 L10 26 Z"/>
+        <path class="ironGrip" d="M46 14 L62 30 L54 38 L38 22 Z"/>
+        <path class="ironTip" d="M10 26 L22 38 L2 46 Z"/>
       </g>
     </svg>
 
-    <div class="pages" id="pages">
+    <!-- ── right-hand instrument rail ── -->
+    <aside class="rail" id="rail">
+      <div class="rl-head">instruments</div>
+      <div class="rl-grp">
+        <div class="rl"><span>bus</span><b id="iBus">0.0 V</b></div>
+        <div class="rl"><span>total load</span><b id="iLoad">0 mA</b></div>
+      </div>
+      <div class="rl-grp" data-br="1">
+        <div class="rl-t">R1 ∥ R2 · about</div>
+        <div class="rl"><span>R total</span><b id="i1r">5.0k</b></div>
+        <div class="rl"><span>each leg</span><b id="i1l">—</b></div>
+        <div class="rl"><span>branch</span><b id="i1i">—</b></div>
+      </div>
+      <div class="rl-grp" data-br="2">
+        <div class="rl-t">R4 · R6 · C1 · experience</div>
+        <div class="rl"><span>branch</span><b id="i2i">—</b></div>
+        <div class="rl"><span>V on C1</span><b id="i2v">0.0 V</b></div>
+        <div class="rl"><span>τ = RC</span><b>0.47 s</b></div>
+        <div class="bar"><i id="i2bar"></i></div>
+      </div>
+      <div class="rl-grp" data-br="3">
+        <div class="rl-t">U1 · non-inverting</div>
+        <div class="ctl">
+          <label for="pot">R5</label>
+          <input type="range" id="pot" min="0" max="100" value="22" step="1">
+        </div>
+        <div class="rl"><span>Vin</span><b id="i3in">—</b></div>
+        <div class="rl"><span>gain</span><b id="i3g">×3.0</b></div>
+        <div class="rl"><span>Vout</span><b id="i3out">—</b></div>
+        <div class="rl-w" id="i3clip" hidden>clipped at the rail</div>
+      </div>
+      <div class="rl-grp" data-br="4">
+        <div class="rl-t">R3 · D1 · contact</div>
+        <div class="rl"><span>forward I</span><b id="i4i">—</b></div>
+        <div class="rl"><span>across R3</span><b id="i4r">—</b></div>
+      </div>
+      <button class="rl-reset" id="reset">reset circuit</button>
+    </aside>
 
-      <article class="page on" data-sec="0">
-        <div class="ph"><span>V1 · source</span><span>sheet 1/5</span></div>
-        <div class="pb">
+    <button class="rail-toggle" id="railToggle" aria-label="Toggle instruments">⇥</button>
+
+    <!-- ── content sheets ── -->
+    <div class="sheets" id="sheets">
+
+      <section class="sh" data-sec="0">
+        <div class="sh-bar">
+          <span class="sh-ref">V1 · source &nbsp;·&nbsp; sheet 1/5</span>
+          <button class="sh-min" aria-label="Minimize">–</button>
+        </div>
+        <div class="sh-body">
           <h1 class="h1">Ahmad<br>Aldirieh</h1>
-          <p class="p">Electrical Engineering at Waterloo. Enclosure and power distribution design at Rittal.</p>
-          <p class="cue" id="cue">Connect <b>V1</b> to energize the bus →</p>
+          <p class="lede">Electrical Engineering at the University of Waterloo. I design enclosures and power distribution systems at Rittal, and I build hardware and software end to end.</p>
+          <p class="cue" id="cue">Drag a wire across the gap at <b>V1</b> to solder the joint and energize the bus.</p>
         </div>
-      </article>
+      </section>
 
-      <article class="page" data-sec="1">
-        <div class="ph"><span>R1 ∥ R2</span><span>sheet 2/5</span></div>
-        <div class="pb">
+      <section class="sh" data-sec="1">
+        <div class="sh-bar">
+          <span class="sh-ref">R1 ∥ R2 &nbsp;·&nbsp; sheet 2/5</span>
+          <button class="sh-min" aria-label="Minimize">–</button>
+        </div>
+        <div class="sh-body">
           <h2 class="h2">About</h2>
-          <p class="p">I work both sides of the stack — schematics in EPLAN and boards in Altium on one side, code and ML on the other. BASc Electrical Engineering, expected 2030.</p>
-          <p class="p">Outside it: training for a marathon, lifting at around an 850&nbsp;lb total, travelling on term breaks, and losing chess games at roughly 800.</p>
-          <div class="meter">
-            <div class="m"><span>R total</span><b id="m1r">—</b></div>
-            <div class="m"><span>each leg</span><b id="m1l">—</b></div>
-            <div class="m"><span>branch I</span><b id="m1i">—</b></div>
-          </div>
-          <p class="note">Two 10k legs in parallel halve the resistance and split the current evenly.</p>
-        </div>
-      </article>
+          <p class="lede">I work both sides of the stack — schematics in EPLAN and boards in Altium on one side, code and machine learning on the other.</p>
+          <p class="p">I'm a BASc Electrical Engineering student at the University of Waterloo, expected 2030, running an 84.2% cumulative average. Most of my time goes into industrial control and power distribution: 2D schematics, 3D enclosure models, busbar layouts and the protective devices around them.</p>
+          <p class="p">Away from the bench I'm training for a marathon, lifting at around an 850&nbsp;lb total with a 275&nbsp;lb bench, travelling whenever a term break allows, and playing chess badly at roughly an 800 rating. I support Barcelona.</p>
 
-      <article class="page" data-sec="2">
-        <div class="ph"><span>R4 · C1</span><span>sheet 3/5</span></div>
-        <div class="pb">
+          <h3 class="h3">Skills</h3>
+          <div class="skills">
+            <div class="sk">
+              <span>Electrical</span>
+              <p>EPLAN Electric P8 · EPLAN Pro Panel · Altium Designer · PCB design · busbar &amp; MCC layout · Siemens TIA Portal · ladder logic · soldering · oscilloscope · COMSOL · Quartus Prime · FPGA</p>
+            </div>
+            <div class="sk">
+              <span>Software</span>
+              <p>C++ · Python · Verilog · JavaScript · HTML · CSS · Processing · Great Cow BASIC · pandas · machine learning · Git</p>
+            </div>
+            <div class="sk">
+              <span>Certifications</span>
+              <p>EPLAN Essential Training · EPLAN Advanced Applications Training</p>
+            </div>
+            <div class="sk">
+              <span>Awards</span>
+              <p>UWaterloo President's Scholarship · Faculty of Engineering Entrance Scholarship</p>
+            </div>
+          </div>
+        </div>
+        <div class="sh-foot">keep scrolling for Experience ↓</div>
+      </section>
+
+      <section class="sh" data-sec="2">
+        <div class="sh-bar">
+          <span class="sh-ref">R4 · R6 · C1 &nbsp;·&nbsp; sheet 3/5</span>
+          <button class="sh-min" aria-label="Minimize">–</button>
+        </div>
+        <div class="sh-body">
           <h2 class="h2">Experience</h2>
-          <ul class="rows">
-            <li><b>Electrical Engineering Technician</b><span>Rittal Limited Canada — Energy &amp; Power</span><i>2026 —</i></li>
-            <li><b>Control Systems Hardware Design</b><span>ATS Corporation</span><i>Jan–May 2026</i></li>
-            <li><b>Electrical Subsystem Member</b><span>UW Formula Electric</span><i>2025–26</i></li>
-            <li><b>Student Researcher</b><span>Dr. Eugene Li's lab</span><i>2024–25</i></li>
-          </ul>
-          <div class="meter">
-            <div class="m"><span>V across C1</span><b id="m2v">0.0 V</b></div>
-            <div class="m"><span>charge I</span><b id="m2i">0.0 mA</b></div>
-            <div class="m"><span>τ = RC</span><b>0.94 s</b></div>
-          </div>
-          <div class="bar"><i id="m2bar"></i></div>
-          <p class="note">Close SW2 and current surges to 12 mA, then dies away as C1 charges. A capacitor passes no steady DC.</p>
-        </div>
-      </article>
 
-      <article class="page" data-sec="3">
-        <div class="ph"><span>U1 · non-inverting</span><span>sheet 4/5</span></div>
-        <div class="pb">
+          <article class="job">
+            <div class="jh"><h3>Electrical Engineering Technician</h3><span>Sept 2026 — present</span></div>
+            <p class="co">Rittal Limited Canada — Energy &amp; Power</p>
+            <ul>
+              <li>Design and modify 2D electrical schematics, layouts and 3D enclosure models in EPLAN Electric P8, using 3D macros for enclosures and power distribution systems.</li>
+              <li>Design and configure power distribution, including copper busbar configurations, protective devices and component selection, ensuring proper electrical integration and layout within the enclosure.</li>
+              <li>Review and troubleshoot designs by analysing schematics, layouts and project documentation to identify technical issues and implement improvements.</li>
+            </ul>
+          </article>
+
+          <article class="job">
+            <div class="jh"><h3>Control Systems Hardware Design Co-op</h3><span>Jan — May 2026</span></div>
+            <p class="co">ATS Corporation — Industrial Automation</p>
+            <ul>
+              <li>Designed and refined electrical schematics in EPLAN, implementing design changes to ensure system functionality and alignment with project requirements.</li>
+              <li>Supported development of detailed Bills of Materials, researching components, cross-referencing vendors and resolving hardware constraints.</li>
+              <li>Worked with software engineers and shop-floor electricians to troubleshoot issues and meet tight deadlines, including extended project support.</li>
+            </ul>
+          </article>
+
+          <article class="job">
+            <div class="jh"><h3>Electrical Subsystem Member</h3><span>Sept 2025 — Jan 2026</span></div>
+            <p class="co">University of Waterloo Formula Electric</p>
+            <ul>
+              <li>Designed PCBs in Altium Designer for the team's race car electrical systems.</li>
+              <li>Collaborated on subsystem integration, troubleshooting and hands-on implementation in a competitive environment.</li>
+            </ul>
+          </article>
+
+          <article class="job">
+            <div class="jh"><h3>Student Researcher</h3><span>Nov 2024 — Feb 2025</span></div>
+            <p class="co">University of Waterloo — Dr. Eugene Li's lab</p>
+            <ul>
+              <li>Supported predictive maintenance work on CNC mill blades, preparing datasets and assisting a machine learning model for remaining-useful-life estimation.</li>
+              <li>Tested outputs and documented results to validate model reliability, contributing insights that supported maintenance planning.</li>
+            </ul>
+          </article>
+        </div>
+        <div class="sh-foot">keep scrolling for Projects ↓</div>
+      </section>
+
+      <section class="sh" data-sec="3">
+        <div class="sh-bar">
+          <span class="sh-ref">U1 · non-inverting &nbsp;·&nbsp; sheet 4/5</span>
+          <button class="sh-min" aria-label="Minimize">–</button>
+        </div>
+        <div class="sh-body">
           <h2 class="h2">Projects</h2>
-          <p class="p pt">U1 amplifies the pot voltage by 1 + Rf/Rg. Drag R5 and watch it.</p>
-          <div class="ctl">
-            <label for="pot">R5</label>
-            <input type="range" id="pot" min="0" max="100" value="22" step="1">
-            <output id="potv">5.3 V</output>
-          </div>
-          <div class="meter">
-            <div class="m"><span>Vin</span><b id="m3in">—</b></div>
-            <div class="m"><span>gain</span><b id="m3g">×3.0</b></div>
-            <div class="m"><span>Vout</span><b id="m3out">—</b></div>
-          </div>
-          <p class="warn" id="m3clip" hidden>Output clipped at the rail — the op-amp cannot swing past its supply.</p>
-          <div class="xrefs">
-            <a class="xref" href="project-firefighter.html">Inferno-1400<span>→ /2.A1</span></a>
-            <a class="xref" href="project-hrvita.html">HRVita<span>→ /2.B3</span></a>
-            <a class="xref" href="project-frenzyflyer.html">Frenzy Flyer<span>→ /2.C2</span></a>
-            <a class="xref" href="project-sumo.html">Sumo Robot<span>→ /2.D4</span></a>
-            <a class="xref" href="project-linefollower.html">Line Follower<span>→ /2.D6</span></a>
-            <a class="xref muted">Enclosure designs<span>pending release</span></a>
+          <p class="lede">Robots, wearables, boards and games. Enclosure design work from Rittal is on the way.</p>
+
+          <div class="grid">
+            <a class="card" href="project-firefighter.html">
+              <div class="ci"><img src="media/firefighter_bot.jpg" alt="Inferno-1400 firefighter robot" loading="lazy"></div>
+              <div class="cb">
+                <div class="tags"><span>Robotics</span><span>Video</span></div>
+                <h3>Inferno-1400</h3>
+                <p>Autonomous firefighter robot that navigates a maze and extinguishes a candle, using line, flame and wall detection.</p>
+              </div>
+            </a>
+            <a class="card" href="project-hrvita.html">
+              <div class="ci"><img src="media/hrvita_main.jpg" alt="HRVita wearable" loading="lazy"></div>
+              <div class="cb">
+                <div class="tags"><span>IoT</span><span>Health Tech</span></div>
+                <h3>HRVita</h3>
+                <p>Wrist-wearable IoT system that predicts hospital delirium two to four hours early.</p>
+              </div>
+            </a>
+            <a class="card" href="project-frenzyflyer.html">
+              <div class="ci"><img src="media/frenzy_menu.jpg" alt="Frenzy Flyer game" loading="lazy"></div>
+              <div class="cb">
+                <div class="tags"><span>Game Dev</span><span>Python</span></div>
+                <h3>Frenzy Flyer</h3>
+                <p>A Python arcade game built with Pygame. Navigate obstacles, collect power-ups and survive.</p>
+              </div>
+            </a>
+            <a class="card" href="project-sumo.html">
+              <div class="ci"><img src="media/sumo_bot.jpg" alt="Sumo wrestling robot" loading="lazy"></div>
+              <div class="cb">
+                <div class="tags"><span>Robotics</span></div>
+                <h3>Sumo Wrestling Robot</h3>
+                <p>Combat robot that fought in a sumo ring, using IR sensors to hunt and push opponents out.</p>
+              </div>
+            </a>
+            <a class="card" href="project-linefollower.html">
+              <div class="ci"><img src="media/line_follower.jpg" alt="Line follower robot" loading="lazy"></div>
+              <div class="cb">
+                <div class="tags"><span>Robotics</span></div>
+                <h3>Line Follower Robot</h3>
+                <p>Autonomous robot that tracks a line using IR reflectance sensors and a tuned control loop.</p>
+              </div>
+            </a>
+            <div class="card wip">
+              <div class="ci ci-wip"><span>⚙</span></div>
+              <div class="cb">
+                <div class="tags"><span>Enclosure Design</span><span>Coming soon</span></div>
+                <h3>Rittal enclosure designs</h3>
+                <p>EPLAN enclosure and power distribution designs. Drawings and 3D models pending release.</p>
+              </div>
+            </div>
           </div>
         </div>
-      </article>
+        <div class="sh-foot">keep scrolling for Contact ↓</div>
+      </section>
 
-      <article class="page" data-sec="4">
-        <div class="ph"><span>D1 · output</span><span>sheet 5/5</span></div>
-        <div class="pb">
+      <section class="sh" data-sec="4">
+        <div class="sh-bar">
+          <span class="sh-ref">D1 · output &nbsp;·&nbsp; sheet 5/5</span>
+          <button class="sh-min" aria-label="Minimize">–</button>
+        </div>
+        <div class="sh-body">
           <h2 class="h2">Contact</h2>
-          <p class="p">Current reaches the load and D1 lights. Looking for software-focused co-op terms.</p>
-          <div class="meter">
-            <div class="m"><span>forward I</span><b id="m4i">—</b></div>
-            <div class="m"><span>Vf</span><b>2.0 V</b></div>
-            <div class="m"><span>across R3</span><b id="m4r">—</b></div>
-          </div>
+          <p class="lede">Current reaches the load. I'm looking for co-op terms in hardware design, controls and software.</p>
           <div class="acts">
-            <a href="mailto:a2aldiri@uwaterloo.ca" class="btn">Send an email ↗</a>
+            <a href="mailto:a2aldiri@uwaterloo.ca" class="btn">a2aldiri@uwaterloo.ca ↗</a>
             <a href="http://linkedin.com/in/ahmad-dirieh" target="_blank" rel="noopener" class="btn ghost">LinkedIn ↗</a>
             <a href="https://github.com/ahmadAldirieh" target="_blank" rel="noopener" class="btn ghost">GitHub ↗</a>
+            <a href="resume.pdf" target="_blank" rel="noopener" class="btn ghost">Resume ↗</a>
           </div>
+          <p class="p">Based in Waterloo, Ontario.</p>
         </div>
-      </article>
+      </section>
 
-    </div>
-
-    <div class="tblock">
-      <div class="tr">
-        <div class="tc"><span>drawn by</span><b>A. ALDIRIEH</b></div>
-        <div class="tc"><span>title</span><b id="tbT">SOURCE</b></div>
-      </div>
-      <div class="tr">
-        <div class="tc"><span>sheet</span><b id="tbS">1/5</b></div>
-        <div class="tc"><span>rev</span><b>05</b></div>
-        <div class="tc"><span>load</span><b id="tbL">0 mA</b></div>
-      </div>
     </div>
 
     <div class="tools">
-      <button class="tool" id="fit" title="Fit the sheet">⤢ fit</button>
-      <button class="tool" id="reset">reset</button>
+      <button class="tool" id="fit">⤢ fit</button>
       <span class="tip">drag to pan · scroll to zoom</span>
     </div>
   </main>
 
   <noscript><p class="ns">This page needs JavaScript to run the circuit.</p></noscript>
-
   <script src="sheet.js"></script>
 </body>
 </html>
