@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Ahmad Aldirieh — portfolio as an engineering drawing.">
+  <title>Ahmad Aldirieh — Sheet 1</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@300;400;600;700;900&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;1,9..40,300&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="lab.css">
+</head>
+<body class="lab-body">
+
+  <header class="lab-nav">
+    <a href="index.html" class="lab-logo">AA</a>
+    <div class="lab-nav-right">
+      <a href="index.html" class="lab-plain">Plain view</a>
+      <a href="resume.pdf" target="_blank" rel="noopener" class="lab-plain">Resume ↗</a>
+      <button class="theme-btn" id="theme-btn" aria-label="Toggle theme">
+        <svg class="icon-sun" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+        <svg class="icon-moon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <div class="lab-scroll" id="scroller">
+    <div class="lab-stage">
+
+      <svg id="sheet" viewBox="0 0 1400 760" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+        <defs>
+          <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+            <path d="M40 0 L0 0 0 40" fill="none" stroke="var(--border)" stroke-width="0.6"/>
+          </pattern>
+        </defs>
+
+        <rect class="sheet-bg" x="-600" y="-600" width="2600" height="2000" fill="url(#grid)"/>
+
+        <path id="trace"
+              d="M 140 180 H 1180 A 70 70 0 0 1 1180 320 H 220 A 70 70 0 0 0 220 460 H 1180 A 70 70 0 0 1 1180 600 H 140"
+              fill="none" stroke="var(--trace-dim)" stroke-width="3" stroke-linecap="round"/>
+
+        <path id="flow"
+              d="M 140 180 H 1180 A 70 70 0 0 1 1180 320 H 220 A 70 70 0 0 0 220 460 H 1180 A 70 70 0 0 1 1180 600 H 140"
+              fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" opacity="0.35"/>
+
+        <path id="live"
+              d="M 140 180 H 1180 A 70 70 0 0 1 1180 320 H 220 A 70 70 0 0 0 220 460 H 1180 A 70 70 0 0 1 1180 600 H 140"
+              fill="none" stroke="var(--accent)" stroke-width="3.5" stroke-linecap="round"/>
+
+        <g class="comp" id="c0" data-x="300" data-y="180" data-i="0" tabindex="0" role="button" aria-label="Go to identity">
+          <rect class="mask" x="262" y="152" width="76" height="56"/>
+          <g class="sym">
+            <path d="M288 158 V202"/>
+            <path d="M304 169 V191"/>
+          </g>
+          <circle class="halo" cx="300" cy="180" r="44"/>
+          <text class="ref" x="300" y="128">V1</text>
+          <text class="nm" x="300" y="238">Identity</text>
+        </g>
+
+        <g class="comp" id="c1" data-x="800" data-y="180" data-i="1" tabindex="0" role="button" aria-label="Go to about">
+          <rect class="mask" x="752" y="152" width="96" height="56"/>
+          <g class="sym">
+            <path d="M756 180 l10 -16 l15 32 l15 -32 l15 32 l15 -32 l10 16"/>
+          </g>
+          <circle class="halo" cx="800" cy="180" r="48"/>
+          <text class="ref" x="800" y="128">R1</text>
+          <text class="nm" x="800" y="238">About</text>
+        </g>
+
+        <g class="comp" id="c2" data-x="760" data-y="320" data-i="2" tabindex="0" role="button" aria-label="Go to experience">
+          <rect class="mask" x="736" y="286" width="48" height="68"/>
+          <g class="sym">
+            <path d="M750 292 V348"/>
+            <path d="M770 292 V348"/>
+          </g>
+          <circle class="halo" cx="760" cy="320" r="46"/>
+          <text class="ref" x="760" y="268">C1</text>
+          <text class="nm" x="760" y="378">Experience</text>
+        </g>
+
+        <g class="comp" id="c3" data-x="640" data-y="460" data-i="3" tabindex="0" role="button" aria-label="Go to projects">
+          <rect class="mask" x="596" y="412" width="92" height="96"/>
+          <g class="sym">
+            <path d="M606 418 L606 502 L684 460 Z" class="fillable"/>
+          </g>
+          <circle class="halo" cx="640" cy="460" r="56"/>
+          <text class="ref" x="640" y="400">U1</text>
+          <text class="nm" x="640" y="530">Projects</text>
+        </g>
+
+        <g class="comp" id="c4" data-x="700" data-y="600" data-i="4" tabindex="0" role="button" aria-label="Go to contact">
+          <rect class="mask" x="662" y="566" width="76" height="68"/>
+          <g class="sym">
+            <path d="M676 572 L676 628 L716 600 Z" class="fillable"/>
+            <path d="M716 572 V628"/>
+            <path d="M688 560 l16 -16 M704 560 l16 -16"/>
+          </g>
+          <circle class="halo" cx="700" cy="600" r="48"/>
+          <text class="ref" x="806" y="578">D1</text>
+          <text class="nm" x="700" y="658">Contact</text>
+        </g>
+
+        <circle id="pulse" cx="140" cy="180" r="7"/>
+      </svg>
+
+      <div class="panels" id="panels">
+        <article class="panel is-on" data-i="0">
+          <div class="p-ref">V1 &nbsp;·&nbsp; source</div>
+          <h1 class="p-h1">Ahmad<br>Aldirieh</h1>
+          <p class="p-body">Electrical Engineering at Waterloo. Enclosure and power distribution design at Rittal.</p>
+          <p class="p-hint">Scroll to trace the signal →</p>
+        </article>
+
+        <article class="panel" data-i="1">
+          <div class="p-ref">R1 &nbsp;·&nbsp; 4.7k&#8486;</div>
+          <h2 class="p-h2">About</h2>
+          <p class="p-body">Placeholder copy. This is where the longer version goes — travel, marathon training, chess, Barcelona.</p>
+        </article>
+
+        <article class="panel" data-i="2">
+          <div class="p-ref">C1 &nbsp;·&nbsp; 100&#181;F</div>
+          <h2 class="p-h2">Experience</h2>
+          <p class="p-body">Rittal, ATS, Formula Electric, Dr. Li's lab. Each one becomes a sub-sheet.</p>
+        </article>
+
+        <article class="panel" data-i="3">
+          <div class="p-ref">U1 &nbsp;·&nbsp; gain stage</div>
+          <h2 class="p-h2">Projects</h2>
+          <p class="p-body">Enclosure designs, Inferno-1400, HRVita, Frenzy Flyer. Cross-reference to each sheet.</p>
+        </article>
+
+        <article class="panel" data-i="4">
+          <div class="p-ref">D1 &nbsp;·&nbsp; output</div>
+          <h2 class="p-h2">Contact</h2>
+          <p class="p-body">Signal reaches the load.</p>
+          <div class="p-actions">
+            <a href="mailto:a2aldiri@uwaterloo.ca" class="btn-main">Send an email ↗</a>
+            <a href="http://linkedin.com/in/ahmad-dirieh" target="_blank" rel="noopener" class="btn-ghost">LinkedIn ↗</a>
+          </div>
+        </article>
+      </div>
+
+      <div class="tblock" aria-hidden="true">
+        <div class="tb-row">
+          <div class="tb-cell"><span>drawn by</span><b>A. ALDIRIEH</b></div>
+          <div class="tb-cell"><span>title</span><b id="tb-title">IDENTITY</b></div>
+        </div>
+        <div class="tb-row">
+          <div class="tb-cell"><span>sheet</span><b id="tb-sheet">1/5</b></div>
+          <div class="tb-cell"><span>rev</span><b>02</b></div>
+          <div class="tb-cell"><span>scale</span><b id="tb-scale">1:1</b></div>
+        </div>
+      </div>
+
+      <div class="rail" id="rail" aria-hidden="true"></div>
+
+    </div>
+  </div>
+
+  <noscript>
+    <p style="padding:6rem 2rem;text-align:center">This page needs JavaScript. <a href="index.html" style="color:var(--accent)">Use the plain version instead.</a></p>
+  </noscript>
+
+  <script src="lab.js"></script>
+</body>
+</html>
