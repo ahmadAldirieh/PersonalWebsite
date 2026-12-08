@@ -236,7 +236,10 @@
   function setWide(w) {
     stage.classList.toggle('wide', w);
     var g = $('edge').querySelector('span');
-    if (g) g.textContent = w ? '▶' : '◀';
+    // the sheet slides sideways on a wide screen and downwards on a phone,
+    // so the arrow has to point the way it actually moves
+    if (g) g.textContent = narrow.matches ? (w ? '▲' : '▼')
+                                          : (w ? '▶' : '◀');
     $('edge').setAttribute('aria-label', w ? 'Open the sheet' : 'Collapse the sheet');
   }
 
@@ -414,7 +417,10 @@
     t2 = 0; vc = 0; openSection(0);
   });
   $('home').addEventListener('click', function (e) { e.preventDefault(); openSection(0); });
-  window.addEventListener('resize', function () { if (!manual) focusOn(); });
+  window.addEventListener('resize', function () {
+    if (!manual) focusOn();
+    setWide(stage.classList.contains('wide'));   // keep the arrow facing the right way
+  });
 
   // Coming back from a project page: #projects etc. reopens that section.
   var HASH = { '#about': 1, '#experience': 2, '#projects': 3, '#contact': 4 };
@@ -427,5 +433,6 @@
     cam.x = FOCUS[want].x; cam.y = FOCUS[want].y; cam.w = FOCUS[want].w;
   }
 
+  setWide(false);
   focusOn(); render(); requestAnimationFrame(frame);
 })();
