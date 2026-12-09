@@ -70,7 +70,35 @@
   to, and a decision you made and why.</p>
 
   <h2 class="enc-h2">Drawings</h2>
-  <p class="enc-note">Placeholder for the six 2D sheets.</p>
+  <p class="enc-note">Five sheets from the set. Click any sheet to open it full size.</p>
+  <div class="sheets-grid">
+      <button class="sh-card" data-full="media/enclosure/sheet-01.webp" data-cap="Isometric view &middot; doors fitted">
+        <img src="media/enclosure/sheet-01-sm.webp" alt="Isometric view, doors fitted" loading="lazy" width="900" height="637">
+        <span class="sh-cap"><b>Isometric view</b>doors fitted &middot; 1:12</span>
+      </button>
+      <button class="sh-card" data-full="media/enclosure/sheet-02.webp" data-cap="Isometric view &middot; internal layout">
+        <img src="media/enclosure/sheet-02-sm.webp" alt="Isometric view, internal layout" loading="lazy" width="900" height="637">
+        <span class="sh-cap"><b>Isometric view</b>internal layout &middot; 1:12</span>
+      </button>
+      <button class="sh-card" data-full="media/enclosure/sheet-03.webp" data-cap="Front view &middot; doors fitted">
+        <img src="media/enclosure/sheet-03-sm.webp" alt="Front view, doors fitted" loading="lazy" width="900" height="637">
+        <span class="sh-cap"><b>Front view</b>doors fitted &middot; 1:9</span>
+      </button>
+      <button class="sh-card" data-full="media/enclosure/sheet-04.webp" data-cap="Front view &middot; internal layout">
+        <img src="media/enclosure/sheet-04-sm.webp" alt="Front view, internal layout" loading="lazy" width="900" height="637">
+        <span class="sh-cap"><b>Front view</b>internal layout &middot; 1:9</span>
+      </button>
+      <button class="sh-card" data-full="media/enclosure/sheet-05.webp" data-cap="Top view &middot; overall footprint">
+        <img src="media/enclosure/sheet-05-sm.webp" alt="Top view, overall footprint" loading="lazy" width="900" height="637">
+        <span class="sh-cap"><b>Top view</b>overall footprint &middot; 1:7</span>
+      </button>
+  </div>
+
+  <div class="lb" id="lb" hidden>
+    <button class="lb-x" id="lb-x" aria-label="Close">close &times;</button>
+    <img id="lb-img" alt="">
+    <p class="lb-cap" id="lb-cap"></p>
+  </div>
 
 </main>
 
@@ -91,6 +119,17 @@
     document.getElementById('t-covers').addEventListener('change', e => v.toggle('covers', e.target.checked));
     document.getElementById('t-reset').addEventListener('click', () => v.reset());
   }, {once:true});
+</script>
+<script>
+  const lb=document.getElementById('lb'), lbImg=document.getElementById('lb-img'), lbCap=document.getElementById('lb-cap');
+  document.querySelectorAll('.sh-card').forEach(b=>b.addEventListener('click',()=>{
+    lbImg.src=b.dataset.full; lbCap.textContent=b.dataset.cap.replace('&middot;','·'); lb.hidden=false;
+    document.body.style.overflow='hidden';
+  }));
+  function closeLb(){ lb.hidden=true; lbImg.removeAttribute('src'); document.body.style.overflow=''; }
+  document.getElementById('lb-x').addEventListener('click',closeLb);
+  lb.addEventListener('click',e=>{ if(e.target===lb) closeLb(); });
+  addEventListener('keydown',e=>{ if(e.key==='Escape' && !lb.hidden) closeLb(); });
 </script>
 </body>
 </html>
