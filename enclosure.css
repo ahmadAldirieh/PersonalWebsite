@@ -35,14 +35,6 @@
 .gthumb-3d .gt-label{font-family:var(--ff-mono);font-size:0.52rem;letter-spacing:0.08em;color:var(--fg2);}
 .gallery-thumbs .gthumb img{background:#fff;}
 
-/* specification list beside the tech stack */
-.spec-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(8rem,1fr));gap:1px;
-  background:var(--border);border:1px solid var(--border);margin-top:0.6rem;}
-.spec{background:var(--bg);padding:0.6rem 0.75rem;}
-.spec span{display:block;font-family:var(--ff-mono);font-size:0.48rem;letter-spacing:0.14em;
-  text-transform:uppercase;color:var(--fg3);}
-.spec b{display:block;font-family:var(--ff-mono);font-size:0.82rem;font-weight:400;
-  color:var(--accent);margin-top:3px;}
 .pp-placeholder{font-family:var(--ff-mono);font-size:0.6rem;color:var(--fg3);letter-spacing:0.04em;}
 
 @media(max-width:700px){
