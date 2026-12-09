@@ -31,7 +31,7 @@ function build(gltf){
   scene.add(gltf.scene);
 
   radius = size.length() / 2;                        // bounding sphere
-  camera.near = radius / 200; camera.far = radius * 20;
+  camera.near = radius / 40; camera.far = radius * 20;
   controls.minDistance = radius * 0.3;
   controls.maxDistance = radius * 5;
   frameModel();
@@ -51,7 +51,8 @@ function resize(){
 }
 
 export function start(){
-  renderer = new THREE.WebGLRenderer({antialias:true, powerPreference:'high-performance', preserveDrawingBuffer:true});
+  renderer = new THREE.WebGLRenderer({antialias:true, powerPreference:'high-performance',
+    preserveDrawingBuffer:true, logarithmicDepthBuffer:true});
   renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
   stage.appendChild(renderer.domElement);
 
