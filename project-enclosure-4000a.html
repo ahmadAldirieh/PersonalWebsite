@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="4000 A enclosure and power distribution system designed in EPLAN Pro Panel.">
+<title>4000 A Enclosure System | Ahmad Aldirieh</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@300;400;600;700;900&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="enclosure.css">
+<script type="importmap">
+{"imports":{"three":"./vendor/three/three.module.min.js"}}
+</script>
+</head>
+<body class="enc">
+
+<header class="nav">
+  <div class="nav-inner">
+    <a href="index.html#projects" class="logo">AA</a>
+    <nav class="nav-links">
+      <a href="index.html#about" class="nl">About</a>
+      <a href="index.html#experience" class="nl">Experience</a>
+      <a href="index.html#projects" class="nl">Projects</a>
+      <a href="index.html#contact" class="nl">Contact</a>
+    </nav>
+    <div class="nav-right">
+      <a href="resume.pdf" target="_blank" rel="noopener" class="nl">Resume ↗</a>
+    </div>
+  </div>
+</header>
+
+<main class="enc-wrap">
+  <a href="index.html#projects" class="back-link">← Back to Projects</a>
+
+  <div class="tags"><span>Enclosure Design</span><span>EPLAN Pro Panel</span><span>3D</span></div>
+  <h1 class="enc-h1">4000 A Enclosure System</h1>
+  <p class="enc-sub">Low-voltage distribution lineup, 2407 × 847 × 2102 mm</p>
+
+  <!-- ══ 3D ══ the model only downloads when the button is pressed -->
+  <section id="viewer" class="v" data-src="media/enclosure/enclosure-4000a.glb">
+    <div class="v-stage" id="v-stage">
+      <div class="v-start" id="v-start">
+        <div class="v-cube">⬢</div>
+        <button class="v-go" id="v-go">View in 3D ⟳</button>
+        <p class="v-hint">1.8 MB · drag to rotate · scroll to zoom</p>
+      </div>
+    </div>
+    <div class="v-bar" id="v-bar" hidden>
+      <label class="v-tog"><input type="checkbox" id="t-doors" checked> front doors</label>
+      <label class="v-tog"><input type="checkbox" id="t-covers" checked> rear covers</label>
+      <button class="v-btn" id="t-reset">reset view</button>
+      <span class="v-note" id="v-note"></span>
+    </div>
+  </section>
+
+  <div class="enc-grid">
+    <div class="spec"><span>Rating</span><b>4000 A</b></div>
+    <div class="spec"><span>Sections</span><b>4</b></div>
+    <div class="spec"><span>Width</span><b>2407 mm</b></div>
+    <div class="spec"><span>Height</span><b>2102 mm</b></div>
+    <div class="spec"><span>Depth</span><b>847 mm</b></div>
+    <div class="spec"><span>Parts modelled</span><b>1429</b></div>
+  </div>
+
+  <h2 class="enc-h2">About this design</h2>
+  <p class="enc-p">Placeholder. A few sentences on what the lineup is for, the constraints you worked
+  to, and a decision you made and why.</p>
+
+  <h2 class="enc-h2">Drawings</h2>
+  <p class="enc-note">Placeholder for the six 2D sheets.</p>
+
+</main>
+
+<footer class="enc-foot">
+  <span>© <span id="yr"></span> Ahmad Aldirieh</span>
+  <a href="index.html#projects" class="nl">← Back to Projects</a>
+</footer>
+
+<script>document.getElementById('yr').textContent=new Date().getFullYear();</script>
+<script type="module">
+  const go = document.getElementById('v-go');
+  go.addEventListener('click', async () => {
+    document.getElementById('v-start').remove();
+    go.disabled = true;
+    const v = await import('./viewer.js');
+    v.start();
+    document.getElementById('t-doors').addEventListener('change', e => v.toggle('doors', e.target.checked));
+    document.getElementById('t-covers').addEventListener('change', e => v.toggle('covers', e.target.checked));
+    document.getElementById('t-reset').addEventListener('click', () => v.reset());
+  }, {once:true});
+</script>
+</body>
+</html>
