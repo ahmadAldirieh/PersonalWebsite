@@ -4,7 +4,7 @@ import { GLTFLoader } from './vendor/three/GLTFLoader.js';
 import { DRACOLoader } from './vendor/three/DRACOLoader.js';
 import { OrbitControls } from './vendor/three/OrbitControls.js';
 
-const host = document.getElementById('viewer');
+const host = document.getElementById('enc3d') || document.getElementById('viewer');
 const stage = document.getElementById('v-stage');
 const bar = document.getElementById('v-bar');
 const note = document.getElementById('v-note');
@@ -29,7 +29,7 @@ function build(gltf){
     const m = o.material;
     if (m && m.color) { m.metalness = 0.15; m.roughness = 0.7; }
   });
-  for (const n of ['body','doors','covers']){
+  for (const n of ['body','doors','covers','walls']){
     const g = gltf.scene.getObjectByName(n);
     if (g) groups[n] = g;
   }
@@ -44,7 +44,7 @@ function build(gltf){
   controls.update();
 
   bar.hidden = false;
-  setNote(size.x.toFixed(0) + ' x ' + size.y.toFixed(0) + ' x ' + size.z.toFixed(0) + ' mm');
+  setNote('2400 x 2100 x 800 mm');
 }
 
 function loop(){ raf = requestAnimationFrame(loop); controls.update(); renderer.render(scene, camera); }

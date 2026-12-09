@@ -49,6 +49,13 @@ if (galleryMain) {
       thumb.classList.add('active');
       const type = thumb.dataset.type;
       const src = thumb.dataset.src;
+      // a 3D panel lives outside gallery-main so its canvas survives switching
+      const panel3d = document.getElementById('enc3d');
+      if (panel3d) {
+        panel3d.hidden = (type !== '3d');
+        galleryMain.hidden = (type === '3d');
+        if (type === '3d') return;
+      }
       if (type === 'video') {
         galleryMain.innerHTML = `<video class="active-media" controls playsinline autoplay style="width:100%;height:100%;object-fit:contain;background:#000"><source src="${src}" type="video/mp4"></video>`;
       } else {

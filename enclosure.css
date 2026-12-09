@@ -1,29 +1,22 @@
-/* project page for the enclosure designs */
-.enc{overflow-x:hidden;}
-.enc-wrap{max-width:1100px;margin:0 auto;padding:6.5rem 2rem 3rem;}
-.enc-h1{font-family:var(--ff-head);font-weight:900;font-size:clamp(2rem,4.6vw,3.2rem);
-  line-height:1;letter-spacing:-0.03em;color:var(--fg);margin:0.6rem 0 0.4rem;}
-.enc-sub{font-family:var(--ff-mono);font-size:0.72rem;color:var(--fg2);letter-spacing:0.06em;}
-.enc-h2{font-family:var(--ff-head);font-weight:700;font-size:1.3rem;letter-spacing:-0.02em;
-  color:var(--fg);margin:2.4rem 0 0.8rem;}
-.enc-p{font-size:0.92rem;color:var(--fg2);line-height:1.8;max-width:62ch;}
-.enc-note{font-family:var(--ff-mono);font-size:0.62rem;color:var(--fg3);letter-spacing:0.05em;}
-.enc-foot{max-width:1100px;margin:0 auto;padding:1.6rem 2rem 3rem;display:flex;
-  justify-content:space-between;font-family:var(--ff-mono);font-size:0.62rem;color:var(--fg3);
-  border-top:1px solid var(--border);}
+/* styles.css gives .gallery-main a display value, which beats the hidden
+   attribute, so say it explicitly for both panels */
+.gallery-main[hidden],.enc3d[hidden]{display:none !important;}
 
-/* ── 3D ── */
-.v{margin:1.6rem 0 0;border:1px solid var(--border2);background:var(--bg1);}
-.v-stage{position:relative;width:100%;height:min(62vh,560px);min-height:320px;
-  display:flex;align-items:center;justify-content:center;overflow:hidden;}
+/* 3D panel inside the shared project-page gallery */
+.enc3d{border:1px solid var(--border2);background:var(--bg1);}
+.enc3d[hidden]{display:none;}
+.v-stage{position:relative;width:100%;aspect-ratio:16/10;min-height:300px;
+  display:flex;align-items:center;justify-content:center;overflow:hidden;background:var(--bg2);}
 .v-stage canvas{display:block;width:100%;height:100%;}
-.v-start{text-align:center;padding:1rem;}
-.v-cube{font-size:2.6rem;color:var(--accent);opacity:0.35;margin-bottom:0.8rem;}
-.v-go{font-family:var(--ff-mono);font-size:0.74rem;letter-spacing:0.08em;padding:0.8rem 1.4rem;
+.v-start{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;}
+.v-poster{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#fff;}
+.v-overlay{position:relative;z-index:2;text-align:center;padding:1.1rem 1.3rem;
+  background:rgba(5,10,8,0.82);border:1px solid var(--border2);backdrop-filter:blur(2px);}
+.v-go{font-family:var(--ff-mono);font-size:0.76rem;letter-spacing:0.08em;padding:0.75rem 1.35rem;
   background:transparent;border:1px solid var(--accent);color:var(--accent);cursor:pointer;
   transition:background 0.2s,color 0.2s;}
 .v-go:hover{background:var(--accent);color:#000;}
-.v-hint{font-family:var(--ff-mono);font-size:0.58rem;color:var(--fg3);margin-top:0.8rem;letter-spacing:0.06em;}
+.v-hint{font-family:var(--ff-mono);font-size:0.56rem;color:var(--fg2);margin-top:0.65rem;letter-spacing:0.06em;}
 .v-bar{display:flex;align-items:center;gap:1.1rem;flex-wrap:wrap;padding:0.6rem 0.9rem;
   border-top:1px solid var(--border2);}
 .v-tog{font-family:var(--ff-mono);font-size:0.62rem;color:var(--fg2);letter-spacing:0.05em;
@@ -35,39 +28,24 @@
 .v-btn:hover{color:var(--accent);border-color:var(--accent);}
 .v-note{margin-left:auto;font-family:var(--ff-mono);font-size:0.58rem;color:var(--fg3);}
 
-.enc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(9rem,1fr));gap:1px;
-  background:var(--border);border:1px solid var(--border);margin-top:1.6rem;}
-.spec{background:var(--bg);padding:0.7rem 0.85rem;}
-.spec span{display:block;font-family:var(--ff-mono);font-size:0.5rem;letter-spacing:0.14em;
+/* the 3D entry in the thumbnail strip */
+.gthumb-3d{display:flex;flex-direction:column;align-items:center;justify-content:center;
+  background:var(--bg2);color:var(--accent);}
+.gthumb-3d .gt-play{font-size:1.2rem;}
+.gthumb-3d .gt-label{font-family:var(--ff-mono);font-size:0.52rem;letter-spacing:0.08em;color:var(--fg2);}
+.gallery-thumbs .gthumb img{background:#fff;}
+
+/* specification list beside the tech stack */
+.spec-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(8rem,1fr));gap:1px;
+  background:var(--border);border:1px solid var(--border);margin-top:0.6rem;}
+.spec{background:var(--bg);padding:0.6rem 0.75rem;}
+.spec span{display:block;font-family:var(--ff-mono);font-size:0.48rem;letter-spacing:0.14em;
   text-transform:uppercase;color:var(--fg3);}
-.spec b{display:block;font-family:var(--ff-mono);font-size:0.9rem;font-weight:400;
+.spec b{display:block;font-family:var(--ff-mono);font-size:0.82rem;font-weight:400;
   color:var(--accent);margin-top:3px;}
+.pp-placeholder{font-family:var(--ff-mono);font-size:0.6rem;color:var(--fg3);letter-spacing:0.04em;}
 
 @media(max-width:700px){
-  .enc-wrap{padding:5.5rem 1.1rem 2rem;}
-  .v-stage{height:46vh;min-height:260px;}
+  .v-stage{aspect-ratio:4/3;min-height:230px;}
   .v-note{display:none;}
 }
-
-/* ── drawing sheets ── */
-.sheets-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr));gap:1px;
-  background:var(--border);border:1px solid var(--border);margin-top:1rem;}
-.sh-card{display:block;background:var(--bg);border:none;padding:0;cursor:zoom-in;
-  text-align:left;font:inherit;color:inherit;transition:background 0.2s;}
-.sh-card:hover{background:var(--bg2);}
-.sh-card img{display:block;width:100%;height:auto;background:#fff;}
-.sh-cap{display:block;padding:0.6rem 0.75rem 0.8rem;font-family:var(--ff-mono);
-  font-size:0.58rem;color:var(--fg3);letter-spacing:0.05em;line-height:1.6;}
-.sh-cap b{display:block;font-weight:400;font-size:0.72rem;color:var(--fg);margin-bottom:2px;}
-.sh-card:hover .sh-cap b{color:var(--accent);}
-
-/* ── lightbox ── */
-.lb{position:fixed;inset:0;z-index:300;background:rgba(2,6,4,0.94);
-  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0.8rem;padding:3rem 1.2rem 1.5rem;}
-.lb[hidden]{display:none;}
-.lb img{max-width:100%;max-height:82vh;background:#fff;object-fit:contain;cursor:zoom-out;}
-.lb-cap{font-family:var(--ff-mono);font-size:0.62rem;color:var(--fg2);letter-spacing:0.06em;}
-.lb-x{position:absolute;top:1rem;right:1.2rem;font-family:var(--ff-mono);font-size:0.62rem;
-  letter-spacing:0.08em;padding:0.45rem 0.8rem;background:transparent;
-  border:1px solid var(--border2);color:var(--fg2);cursor:pointer;transition:color 0.2s,border-color 0.2s;}
-.lb-x:hover{color:var(--accent);border-color:var(--accent);}

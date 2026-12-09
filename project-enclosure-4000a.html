@@ -1,135 +1,134 @@
 <!DOCTYPE html>
 <html lang="en" data-theme="dark">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="4000 A enclosure and power distribution system designed in EPLAN Pro Panel.">
-<title>4000 A Enclosure System | Ahmad Aldirieh</title>
-<link rel="icon" type="image/svg+xml" href="favicon.svg">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@300;400;600;700;900&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css">
-<link rel="stylesheet" href="enclosure.css">
-<script type="importmap">
-{"imports":{"three":"./vendor/three/three.module.min.js"}}
-</script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>4000 A Enclosure System | Ahmad Aldirieh</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@300;400;600;700;900&family=DM+Sans:opsz,wght@9..40,300;9..40,400&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="enclosure.css">
+  <script type="importmap">
+  {"imports":{"three":"./vendor/three/three.module.min.js"}}
+  </script>
 </head>
-<body class="enc">
-
-<header class="nav">
-  <div class="nav-inner">
-    <a href="index.html#projects" class="logo">AA</a>
-    <nav class="nav-links">
-      <a href="index.html#about" class="nl">About</a>
-      <a href="index.html#experience" class="nl">Experience</a>
-      <a href="index.html#projects" class="nl">Projects</a>
-      <a href="index.html#contact" class="nl">Contact</a>
-    </nav>
-    <div class="nav-right">
-      <a href="resume.pdf" target="_blank" rel="noopener" class="nl">Resume ↗</a>
-    </div>
-  </div>
-</header>
-
-<main class="enc-wrap">
-  <a href="index.html#projects" class="back-link">← Back to Projects</a>
-
-  <div class="tags"><span>Enclosure Design</span><span>EPLAN Pro Panel</span><span>3D</span></div>
-  <h1 class="enc-h1">4000 A Enclosure System</h1>
-  <p class="enc-sub">Low-voltage distribution lineup, 2407 × 847 × 2102 mm</p>
-
-  <!-- ══ 3D ══ the model only downloads when the button is pressed -->
-  <section id="viewer" class="v" data-src="media/enclosure/enclosure-4000a.glb">
-    <div class="v-stage" id="v-stage">
-      <div class="v-start" id="v-start">
-        <div class="v-cube">⬢</div>
-        <button class="v-go" id="v-go">View in 3D ⟳</button>
-        <p class="v-hint">1.8 MB · drag to rotate · scroll to zoom</p>
+<body>
+  <header class="nav" id="nav">
+    <div class="nav-inner">
+      <a href="index.html#projects" class="logo">AA</a>
+      <nav class="nav-links"><a href="index.html#about" class="nl">About</a><a href="index.html#experience" class="nl">Experience</a><a href="index.html#projects" class="nl">Projects</a><a href="index.html#contact" class="nl">Contact</a></nav>
+      <div class="nav-right">
+        <button class="theme-btn" id="theme-btn" aria-label="Toggle theme">
+          <svg class="icon-sun" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          <svg class="icon-moon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+        </button>
+        <button class="burger" id="burger" aria-label="Menu"><span></span><span></span></button>
       </div>
     </div>
-    <div class="v-bar" id="v-bar" hidden>
-      <label class="v-tog"><input type="checkbox" id="t-doors" checked> front doors</label>
-      <label class="v-tog"><input type="checkbox" id="t-covers" checked> rear covers</label>
-      <button class="v-btn" id="t-reset">reset view</button>
-      <span class="v-note" id="v-note"></span>
+    <div class="mob-menu" id="mob-menu">
+      <a href="index.html#about" class="mm-link">About</a>
+      <a href="index.html#experience" class="mm-link">Experience</a>
+      <a href="index.html#projects" class="mm-link">Projects</a>
+      <a href="index.html#contact" class="mm-link">Contact</a>
     </div>
-  </section>
+  </header>
 
-  <div class="enc-grid">
-    <div class="spec"><span>Rating</span><b>4000 A</b></div>
-    <div class="spec"><span>Sections</span><b>4</b></div>
-    <div class="spec"><span>Width</span><b>2407 mm</b></div>
-    <div class="spec"><span>Height</span><b>2102 mm</b></div>
-    <div class="spec"><span>Depth</span><b>847 mm</b></div>
-    <div class="spec"><span>Parts modelled</span><b>1429</b></div>
-  </div>
+  <main class="proj-page">
+    <div class="wrap">
+      <a href="index.html#projects" class="back-link">← Back to Projects</a>
 
-  <h2 class="enc-h2">About this design</h2>
-  <p class="enc-p">Placeholder. A few sentences on what the lineup is for, the constraints you worked
-  to, and a decision you made and why.</p>
+      <div class="pp-header">
+        <div class="pp-meta">
+          <span class="pcat">Enclosure Design</span>
+          <span class="pcat">Power Distribution</span>
+        </div>
+        <h1 class="pp-title">4000 A Enclosure System</h1>
+        <p class="pp-sub">Low-Voltage Distribution Lineup · EPLAN Pro Panel</p>
+      </div>
 
-  <h2 class="enc-h2">Drawings</h2>
-  <p class="enc-note">Five sheets from the set. Click any sheet to open it full size.</p>
-  <div class="sheets-grid">
-      <button class="sh-card" data-full="media/enclosure/sheet-01.webp" data-cap="Isometric view &middot; doors fitted">
-        <img src="media/enclosure/sheet-01-sm.webp" alt="Isometric view, doors fitted" loading="lazy" width="900" height="637">
-        <span class="sh-cap"><b>Isometric view</b>doors fitted &middot; 1:12</span>
-      </button>
-      <button class="sh-card" data-full="media/enclosure/sheet-02.webp" data-cap="Isometric view &middot; internal layout">
-        <img src="media/enclosure/sheet-02-sm.webp" alt="Isometric view, internal layout" loading="lazy" width="900" height="637">
-        <span class="sh-cap"><b>Isometric view</b>internal layout &middot; 1:12</span>
-      </button>
-      <button class="sh-card" data-full="media/enclosure/sheet-03.webp" data-cap="Front view &middot; doors fitted">
-        <img src="media/enclosure/sheet-03-sm.webp" alt="Front view, doors fitted" loading="lazy" width="900" height="637">
-        <span class="sh-cap"><b>Front view</b>doors fitted &middot; 1:9</span>
-      </button>
-      <button class="sh-card" data-full="media/enclosure/sheet-04.webp" data-cap="Front view &middot; internal layout">
-        <img src="media/enclosure/sheet-04-sm.webp" alt="Front view, internal layout" loading="lazy" width="900" height="637">
-        <span class="sh-cap"><b>Front view</b>internal layout &middot; 1:9</span>
-      </button>
-      <button class="sh-card" data-full="media/enclosure/sheet-05.webp" data-cap="Top view &middot; overall footprint">
-        <img src="media/enclosure/sheet-05-sm.webp" alt="Top view, overall footprint" loading="lazy" width="900" height="637">
-        <span class="sh-cap"><b>Top view</b>overall footprint &middot; 1:7</span>
-      </button>
-  </div>
+      <div class="gallery">
+        <div class="gallery-main" id="gallery-main" hidden></div>
 
-  <div class="lb" id="lb" hidden>
-    <button class="lb-x" id="lb-x" aria-label="Close">close &times;</button>
-    <img id="lb-img" alt="">
-    <p class="lb-cap" id="lb-cap"></p>
-  </div>
+        <div class="enc3d" id="enc3d" data-src="media/enclosure/enclosure-4000a.glb">
+          <div class="v-stage" id="v-stage">
+            <div class="v-start" id="v-start">
+              <img class="v-poster" src="media/enclosure/enclosure-render.webp" alt="4000 A enclosure, isometric view">
+              <div class="v-overlay">
+                <button class="v-go" id="v-go">View in 3D ⟳</button>
+                <p class="v-hint">1.8 MB · drag to rotate · scroll to zoom</p>
+              </div>
+            </div>
+          </div>
+          <div class="v-bar" id="v-bar" hidden>
+            <label class="v-tog"><input type="checkbox" id="t-doors" checked> front doors</label>
+            <label class="v-tog"><input type="checkbox" id="t-covers" checked> rear covers</label>
+            <label class="v-tog"><input type="checkbox" id="t-walls" checked> side walls</label>
+            <button class="v-btn" id="t-reset">reset view</button>
+            <span class="v-note" id="v-note"></span>
+          </div>
+        </div>
 
-</main>
+        <div class="gallery-thumbs">
+          <div class="gthumb gthumb-3d active" data-type="3d">
+            <span class="gt-play">⬢</span><span class="gt-label">3D Model</span>
+          </div>
+          <div class="gthumb" data-type="img" data-src="media/enclosure/sheet-01.webp">
+            <img src="media/enclosure/sheet-01-sm.webp" alt="Isometric view, doors fitted">
+          </div>
+          <div class="gthumb" data-type="img" data-src="media/enclosure/sheet-02.webp">
+            <img src="media/enclosure/sheet-02-sm.webp" alt="Isometric view, internal layout">
+          </div>
+          <div class="gthumb" data-type="img" data-src="media/enclosure/sheet-03.webp">
+            <img src="media/enclosure/sheet-03-sm.webp" alt="Front view, doors fitted">
+          </div>
+          <div class="gthumb" data-type="img" data-src="media/enclosure/sheet-04.webp">
+            <img src="media/enclosure/sheet-04-sm.webp" alt="Front view, internal layout">
+          </div>
+          <div class="gthumb" data-type="img" data-src="media/enclosure/sheet-05.webp">
+            <img src="media/enclosure/sheet-05-sm.webp" alt="Top view, overall footprint">
+          </div>
+        </div>
+      </div>
 
-<footer class="enc-foot">
-  <span>© <span id="yr"></span> Ahmad Aldirieh</span>
-  <a href="index.html#projects" class="nl">← Back to Projects</a>
-</footer>
+      <div class="pp-body">
+        <div class="pp-desc">
+          <h2 class="pp-section-title">About the Project</h2>
+          <p>A four-section low-voltage distribution lineup rated at 4000 A, designed in EPLAN Pro Panel. Each 600 mm section carries an air circuit breaker, with a copper busbar system running the length of the board.</p>
+          <p>The 3D model above is the real export from the design, converted to run in the browser. Switch the front doors, rear covers and side walls off to see the breakers and the busbar inside. The sheets alongside it are the 2D set from the same model.</p>
+          <p class="pp-placeholder">More on the design decisions coming soon.</p>
+        </div>
+        <div class="pp-stack">
+          <h2 class="pp-section-title">Tech Stack</h2>
+          <div class="proj-stack"><span>EPLAN Pro Panel</span><span>EPLAN Electric P8</span><span>3D Macros</span><span>Copper Busbar</span><span>Air Circuit Breakers</span><span>Protective Devices</span><span>2D Schematics</span></div>
 
-<script>document.getElementById('yr').textContent=new Date().getFullYear();</script>
-<script type="module">
-  const go = document.getElementById('v-go');
-  go.addEventListener('click', async () => {
-    document.getElementById('v-start').remove();
-    go.disabled = true;
-    const v = await import('./viewer.js');
-    v.start();
-    document.getElementById('t-doors').addEventListener('change', e => v.toggle('doors', e.target.checked));
-    document.getElementById('t-covers').addEventListener('change', e => v.toggle('covers', e.target.checked));
-    document.getElementById('t-reset').addEventListener('click', () => v.reset());
-  }, {once:true});
-</script>
-<script>
-  const lb=document.getElementById('lb'), lbImg=document.getElementById('lb-img'), lbCap=document.getElementById('lb-cap');
-  document.querySelectorAll('.sh-card').forEach(b=>b.addEventListener('click',()=>{
-    lbImg.src=b.dataset.full; lbCap.textContent=b.dataset.cap.replace('&middot;','·'); lb.hidden=false;
-    document.body.style.overflow='hidden';
-  }));
-  function closeLb(){ lb.hidden=true; lbImg.removeAttribute('src'); document.body.style.overflow=''; }
-  document.getElementById('lb-x').addEventListener('click',closeLb);
-  lb.addEventListener('click',e=>{ if(e.target===lb) closeLb(); });
-  addEventListener('keydown',e=>{ if(e.key==='Escape' && !lb.hidden) closeLb(); });
-</script>
+          <h2 class="pp-section-title">Specification</h2>
+          <div class="spec-list">
+            <div class="spec"><span>Rating</span><b>4000 A</b></div>
+            <div class="spec"><span>Sections</span><b>4 × 600 mm</b></div>
+            <div class="spec"><span>Width</span><b>2400 mm</b></div>
+            <div class="spec"><span>Height</span><b>2100 mm</b></div>
+            <div class="spec"><span>Depth</span><b>800 mm</b></div>
+            <div class="spec"><span>Parts modelled</span><b>1425</b></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer"><span>&copy; <span id="yr"></span> Ahmad Aldirieh</span><span>Waterloo, ON</span></footer>
+  <script src="script.js"></script>
+  <script type="module">
+    const go = document.getElementById('v-go');
+    go.addEventListener('click', async () => {
+      document.getElementById('v-start').remove();
+      const v = await import('./viewer.js');
+      v.start();
+      for (const [id,name] of [['t-doors','doors'],['t-covers','covers'],['t-walls','walls']])
+        document.getElementById(id).addEventListener('change', e => v.toggle(name, e.target.checked));
+      document.getElementById('t-reset').addEventListener('click', () => v.reset());
+    }, {once:true});
+  </script>
 </body>
 </html>
