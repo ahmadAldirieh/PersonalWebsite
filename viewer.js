@@ -37,7 +37,8 @@ function build(gltf){
   frameModel();
 
   bar.hidden = false;
-  setNote('2400 x 2100 x 800 mm');
+  setNote(host.dataset.dims ||
+    (size.x.toFixed(0)+' x '+size.y.toFixed(0)+' x '+size.z.toFixed(0)+' mm'));
 }
 
 function loop(){ raf = requestAnimationFrame(loop); controls.update(); renderer.render(scene, camera); }
