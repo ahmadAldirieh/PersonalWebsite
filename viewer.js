@@ -24,7 +24,7 @@ function build(gltf){
 
   // colours and materials are left exactly as exported - no tinting
   gltf.scene.traverse(o => { if (o.isMesh) o.castShadow = o.receiveShadow = false; });
-  for (const n of ['body','doors','covers','walls']){
+  for (const n of ['body','doors','covers','walls','roof']){
     const g = gltf.scene.getObjectByName(n);
     if (g) groups[n] = g;
   }

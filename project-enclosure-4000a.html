@@ -65,6 +65,7 @@
             <label class="v-tog"><input type="checkbox" id="t-doors" checked> front doors</label>
             <label class="v-tog"><input type="checkbox" id="t-covers" checked> rear covers</label>
             <label class="v-tog"><input type="checkbox" id="t-walls" checked> side walls</label>
+            <label class="v-tog"><input type="checkbox" id="t-roof" checked> roof plates</label>
             <button class="v-btn" id="t-reset">reset view</button>
             <span class="v-note" id="v-note"></span>
           </div>
@@ -117,7 +118,7 @@
       document.getElementById('v-start').remove();
       const v = await import('./viewer.js');
       v.start();
-      for (const [id,name] of [['t-doors','doors'],['t-covers','covers'],['t-walls','walls']])
+      for (const [id,name] of [['t-doors','doors'],['t-covers','covers'],['t-walls','walls'],['t-roof','roof']])
         document.getElementById(id).addEventListener('change', e => v.toggle(name, e.target.checked));
       document.getElementById('t-reset').addEventListener('click', () => v.reset());
     }, {once:true});
