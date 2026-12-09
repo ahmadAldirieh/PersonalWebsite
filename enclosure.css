@@ -6,10 +6,10 @@
 .enc3d{border:1px solid var(--border2);background:var(--bg1);}
 .enc3d[hidden]{display:none;}
 .v-stage{position:relative;width:100%;aspect-ratio:16/10;min-height:300px;
-  display:flex;align-items:center;justify-content:center;overflow:hidden;background:var(--bg2);}
+  display:flex;align-items:center;justify-content:center;overflow:hidden;background:#ffffff;}
 .v-stage canvas{display:block;width:100%;height:100%;}
 .v-start{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;}
-.v-poster{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#fff;}
+.v-poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;}
 .v-overlay{position:relative;z-index:2;text-align:center;padding:1.1rem 1.3rem;
   background:rgba(5,10,8,0.82);border:1px solid var(--border2);backdrop-filter:blur(2px);}
 .v-go{font-family:var(--ff-mono);font-size:0.76rem;letter-spacing:0.08em;padding:0.75rem 1.35rem;

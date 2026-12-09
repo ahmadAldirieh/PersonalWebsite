@@ -10,8 +10,7 @@ const bar = document.getElementById('v-bar');
 const note = document.getElementById('v-note');
 const SRC = host.dataset.src;
 
-const ACCENT = 0x00ff88;
-let renderer, scene, camera, controls, groups = {}, raf = 0;
+let renderer, scene, camera, controls, groups = {}, raf = 0, radius = 1000;
 
 function setNote(t){ note.textContent = t; }
 
@@ -23,25 +22,19 @@ function build(gltf){
   const mid = box.getCenter(new THREE.Vector3());
   gltf.scene.position.sub(mid);                       // centre on the origin
 
-  gltf.scene.traverse(o => {
-    if (!o.isMesh) return;
-    o.castShadow = o.receiveShadow = false;
-    const m = o.material;
-    if (m && m.color) { m.metalness = 0.15; m.roughness = 0.7; }
-  });
+  // colours and materials are left exactly as exported - no tinting
+  gltf.scene.traverse(o => { if (o.isMesh) o.castShadow = o.receiveShadow = false; });
   for (const n of ['body','doors','covers','walls']){
     const g = gltf.scene.getObjectByName(n);
     if (g) groups[n] = g;
   }
   scene.add(gltf.scene);
 
-  const radius = Math.max(size.x, size.y, size.z);
-  camera.position.set(radius * 0.9, radius * 0.55, radius * 1.1);
-  camera.near = radius / 200; camera.far = radius * 20; camera.updateProjectionMatrix();
-  controls.target.set(0, 0, 0);
-  controls.minDistance = radius * 0.25;
-  controls.maxDistance = radius * 4;
-  controls.update();
+  radius = size.length() / 2;                        // bounding sphere
+  camera.near = radius / 200; camera.far = radius * 20;
+  controls.minDistance = radius * 0.3;
+  controls.maxDistance = radius * 5;
+  frameModel();
 
   bar.hidden = false;
   setNote('2400 x 2100 x 800 mm');
@@ -58,16 +51,19 @@ function resize(){
 }
 
 export function start(){
-  renderer = new THREE.WebGLRenderer({antialias:true, alpha:true, powerPreference:'high-performance'});
+  renderer = new THREE.WebGLRenderer({antialias:true, powerPreference:'high-performance', preserveDrawingBuffer:true});
   renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
   stage.appendChild(renderer.domElement);
 
   scene = new THREE.Scene();
+  scene.background = new THREE.Color(0xffffff);
   camera = new THREE.PerspectiveCamera(42, 1, 1, 100000);
 
-  scene.add(new THREE.HemisphereLight(0xbfffe0, 0x05140d, 2.1));
-  const key = new THREE.DirectionalLight(0xffffff, 1.9); key.position.set(1, 1.4, 1); scene.add(key);
-  const rim = new THREE.DirectionalLight(ACCENT, 1.1); rim.position.set(-1.2, 0.4, -1); scene.add(rim);
+  // plain white light, so parts render in their exported colours
+  scene.add(new THREE.HemisphereLight(0xffffff, 0xc8c8c8, 2.0));
+  const key  = new THREE.DirectionalLight(0xffffff, 1.5); key.position.set(1, 1.4, 1);   scene.add(key);
+  const fill = new THREE.DirectionalLight(0xffffff, 0.9); fill.position.set(-1, 0.6, -1); scene.add(fill);
+  const top  = new THREE.DirectionalLight(0xffffff, 0.5); top.position.set(0, 1, 0);      scene.add(top);
 
   controls = new OrbitControls(camera, renderer.domElement);
   controls.enableDamping = true; controls.dampingFactor = 0.08;
@@ -90,9 +86,17 @@ export function start(){
 export function toggle(name, on){
   if (groups[name]) groups[name].visible = on;
 }
-export function reset(){
-  if(!controls) return;
-  const d = controls.getDistance();
-  camera.position.set(d*0.6, d*0.4, d*0.7);
-  controls.target.set(0,0,0); controls.update();
+// three-quarter view, far enough back that the whole cabinet fits with margin
+function frameModel(){
+  const fov = camera.fov * Math.PI / 180;
+  const fitH = radius / Math.sin(fov / 2);
+  const fitW = radius / Math.sin(Math.atan(Math.tan(fov / 2) * camera.aspect));
+  const d = Math.max(fitH, fitW) * 0.86;   // the sphere overstates a flat cabinet
+  const dir = new THREE.Vector3(0.78, 0.42, 0.95).normalize();
+  camera.position.copy(dir.multiplyScalar(d));
+  camera.updateProjectionMatrix();
+  controls.target.set(0, 0, 0);
+  controls.update();
 }
+
+export function reset(){ if (controls) frameModel(); }
