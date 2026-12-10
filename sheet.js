@@ -118,8 +118,6 @@
       sw.setAttribute('aria-checked', S[sw.id] ? 'true' : 'false');
     });
 
-    $('pwr').textContent = S.bat ? '● BUS LIVE · 24 V' : '● BUS DEAD';
-    $('pwr').classList.toggle('live', S.bat);
 
     blks.forEach(function (b) { b.classList.toggle('on', +b.dataset.sec === section); });
     $('inTitle').textContent = TITLES[section];
@@ -429,7 +427,7 @@
     S.bat = true;
     for (var i = 1; i <= want; i++) { if ($('sw' + i)) S['sw' + i] = true; }
     if (want >= 2) { t2 = 0; vc = 0; }
-    section = want;
+    openSection(want);                      // same path the jump menu takes
     cam.x = FOCUS[want].x; cam.y = FOCUS[want].y; cam.w = FOCUS[want].w;
   }
 

@@ -28,7 +28,6 @@
       <button data-go="4">Contact</button>
     </nav>
     <div class="nav-right">
-      <span class="pwr" id="pwr">● BUS DEAD</span>
       <a href="resume.pdf" target="_blank" rel="noopener" class="nlink">Resume ↗</a>
     </div>
   </header>
@@ -114,23 +113,23 @@
           </g>
 
           <g class="part" data-sec="1">
-            <text class="ref" x="458" y="636">R1</text><text class="val" x="458" y="662">10k</text>
-            <text class="ref" x="778" y="636">R2</text><text class="val" x="778" y="662">10k</text>
+            <text class="ref" x="458" y="636">R1</text><text class="val" x="458" y="662">10 kΩ</text>
+            <text class="ref" x="778" y="636">R2</text><text class="val" x="778" y="662">10 kΩ</text>
             <text class="nm" x="620" y="190">ABOUT</text>
           </g>
 
           <g class="part" data-sec="2">
-            <text class="ref" x="1050" y="596">R4</text><text class="val" x="1050" y="622">2k0</text>
-            <text class="ref" x="900" y="836">R6</text><text class="val" x="900" y="862">2k0</text>
+            <text class="ref" x="1050" y="596">R4</text><text class="val" x="1050" y="622">2 kΩ</text>
+            <text class="ref" x="900" y="836">R6</text><text class="val" x="900" y="862">2 kΩ</text>
             <rect class="mask" x="1062" y="828" width="116" height="60"/>
             <path d="M1064 836 H1176 M1064 880 H1176"/>
-            <text class="ref" x="1194" y="850">C1</text><text class="val" x="1194" y="876">470 uF</text>
+            <text class="ref" x="1104" y="934" text-anchor="end">C1</text><text class="val" x="1104" y="960" text-anchor="end">470 µF</text>
             <text class="nm" x="1000" y="190">EXPERIENCE</text>
           </g>
 
           <g class="part" data-sec="3">
-            <text class="ref" x="1168" y="596" text-anchor="end">R5</text><text class="val" x="1168" y="622" text-anchor="end">18k</text>
-            <text class="ref" x="1168" y="836" text-anchor="end">R7</text><text class="val" x="1168" y="862" text-anchor="end">2k0</text>
+            <text class="ref" x="1168" y="596" text-anchor="end">R5</text><text class="val" x="1168" y="622" text-anchor="end">18 kΩ</text>
+            <text class="ref" x="1292" y="790">R7</text><text class="val" x="1292" y="816">2 kΩ</text>
             <rect class="mask" x="1328" y="548" width="224" height="184"/>
             <path class="fillable" d="M1340 560 L1540 560 L1440 720 Z"/>
             <text class="pin" x="1374" y="602">+</text>
@@ -138,15 +137,15 @@
             <text class="ref" x="1440" y="536" text-anchor="middle">U1</text>
             <text class="val" x="1322" y="494" text-anchor="end">Vin</text>
             <text class="val" x="1412" y="876" text-anchor="end">Vout</text>
-            <text class="ref" x="1686" y="606">Rf</text><text class="val" x="1686" y="632">20k</text>
-            <text class="ref" x="1836" y="606">Rg</text><text class="val" x="1836" y="632">10k</text>
+            <text class="ref" x="1686" y="606">Rf</text><text class="val" x="1686" y="632">20 kΩ</text>
+            <text class="ref" x="1836" y="606">Rg</text><text class="val" x="1836" y="632">10 kΩ</text>
             <circle class="jdot" cx="1250" cy="700" r="8"/>
             <circle class="jdot" cx="1500" cy="500" r="8"/>
             <text class="nm" x="1420" y="190">PROJECTS</text>
           </g>
 
           <g class="part led" id="led" data-sec="4">
-            <text class="ref" x="2000" y="596">R3</text><text class="val" x="2000" y="622">330</text>
+            <text class="ref" x="2000" y="596">R3</text><text class="val" x="2000" y="622">330 Ω</text>
             <rect class="mask" x="1894" y="792" width="112" height="104"/>
             <circle class="halo" cx="1950" cy="844" r="86"/>
             <g class="glow">
@@ -223,7 +222,7 @@
         <div class="in-head"><span id="inTitle">source</span><b id="inBus">0.0 V</b></div>
         <div class="in-blk" data-sec="0"><div class="rl"><span>state</span><b id="in0">open circuit</b></div></div>
         <div class="in-blk" data-sec="1">
-          <div class="rl"><span>R1 &#124;&#124; R2</span><b>5k0</b></div>
+          <div class="rl"><span>R1 &#124;&#124; R2</span><b>5 kΩ</b></div>
           <div class="rl"><span>each leg</span><b id="i1l">—</b></div>
           <div class="rl"><span>branch</span><b id="i1i">—</b></div>
         </div>
@@ -237,7 +236,7 @@
           <div class="rl"><span>Vin</span><b id="i3in">—</b></div>
           <div class="rl"><span>gain</span><b id="i3g">×3.0</b></div>
           <div class="rl"><span>Vout</span><b id="i3out">—</b></div>
-          <div class="in-m">Vin = 24 × 2k ÷ 20k = 2.40 V<br>A = 1 + 20k ÷ 10k = 3<br>Vout = 2.40 × 3 = 7.20 V</div>
+          <div class="in-m">Vin = 24 × 2 kΩ ÷ 20 kΩ = 2.40 V<br>A = 1 + 20 kΩ ÷ 10 kΩ = 3<br>Vout = 2.40 × 3 = 7.20 V</div>
         </div>
         <div class="in-blk" data-sec="4">
           <div class="rl"><span>forward I</span><b id="i4i">—</b></div>
@@ -370,7 +369,6 @@
         <div class="sh-bar"><span class="sh-ref">U1 · non-inverting &nbsp;·&nbsp; sheet 4 of 5</span></div>
         <div class="sh-body">
           <h2 class="h2">Projects</h2>
-          <p class="lede">Enclosure and power distribution design from Rittal, plus robots, wearables, boards and games.</p>
 
           <div class="grid">
 
@@ -462,7 +460,7 @@
         <div class="sh-bar"><span class="sh-ref">D1 · output &nbsp;·&nbsp; sheet 5 of 5</span></div>
         <div class="sh-body">
           <h2 class="h2">Contact</h2>
-          <p class="lede">Current reaches the load and D1 lights. I'm looking for co-op terms in hardware design, controls and software.</p>
+          <p class="lede">Current reaches the load and D1 lights. I'm looking for Summer 2027 co-ops.</p>
           <div class="acts">
             <a href="mailto:a2aldiri@uwaterloo.ca" class="btn">a2aldiri@uwaterloo.ca ↗</a>
             <a href="https://www.linkedin.com/in/ahmad-dirieh" target="_blank" rel="noopener" class="btn ghost">LinkedIn ↗</a>
