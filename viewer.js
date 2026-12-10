@@ -37,8 +37,7 @@ function build(gltf){
   frameModel();
 
   bar.hidden = false;
-  setNote(host.dataset.dims ||
-    (size.x.toFixed(0)+' x '+size.y.toFixed(0)+' x '+size.z.toFixed(0)+' mm'));
+  setNote('');                      // the size readout is not wanted here
 }
 
 function loop(){ raf = requestAnimationFrame(loop); controls.update(); renderer.render(scene, camera); }
