@@ -63,8 +63,7 @@
             </div>
           </div>
           <div class="v-bar" id="v-bar" hidden>
-            <label class="v-tog"><input type="checkbox" id="t-doors" checked> front doors</label>
-            <label class="v-tog"><input type="checkbox" id="t-covers" checked> rear doors</label>
+            <label class="v-tog"><input type="checkbox" id="t-doors" checked> doors</label>
             <label class="v-tog"><input type="checkbox" id="t-walls" checked> side walls</label>
             <label class="v-tog"><input type="checkbox" id="t-roof" checked> roof plates</label>
             <button class="v-btn" id="t-reset">reset view</button>
@@ -99,7 +98,7 @@
           <h2 class="pp-section-title">About the Project</h2>
           <p>A 3200 A, 600 VAC motor control center designed in EPLAN Electric P8. Cabinets face both ways off a shared central spine, so the lineup is serviced from the front and the rear and takes up less floor length than a single-sided board of the same rating.</p>
           <p>It runs 2 × 4 × 50 mm horizontal main busbars, and was designed to a 65 K temperature rise and a 100 kA short-circuit current rating.</p>
-          <p>The 3D model above is the real export from the design. Switch the front doors, rear doors, side walls and roof plates off to see the busbar and the gear inside. The sheets alongside it are the 2D set from the same model.</p>
+          <p>The 3D model above is the real export from the design. Switch the doors, side walls and roof plates off to see the busbar and the gear inside. The sheets alongside it are the 2D set from the same model.</p>
         </div>
         <div class="pp-stack">
           <h2 class="pp-section-title">Tech Stack</h2>
@@ -119,7 +118,7 @@
       document.getElementById('v-start').remove();
       const v = await import('./viewer.js');
       v.start();
-      for (const [id,name] of [['t-doors','doors'],['t-covers','covers'],['t-walls','walls'],['t-roof','roof']])
+      for (const [id,name] of [['t-doors','doors'],['t-walls','walls'],['t-roof','roof']])
         document.getElementById(id).addEventListener('change', e => v.toggle(name, e.target.checked));
       document.getElementById('t-reset').addEventListener('click', () => v.reset());
     }, {once:true});

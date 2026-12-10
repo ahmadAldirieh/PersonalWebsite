@@ -63,8 +63,7 @@
             </div>
           </div>
           <div class="v-bar" id="v-bar" hidden>
-            <label class="v-tog"><input type="checkbox" id="t-doors" checked> front doors</label>
-            <label class="v-tog"><input type="checkbox" id="t-covers" checked> rear covers</label>
+            <label class="v-tog"><input type="checkbox" id="t-doors" checked> doors</label>
             <label class="v-tog"><input type="checkbox" id="t-walls" checked> side walls</label>
             <label class="v-tog"><input type="checkbox" id="t-roof" checked> roof plates</label>
             <button class="v-btn" id="t-reset">reset view</button>
@@ -84,7 +83,7 @@
           <h2 class="pp-section-title">About the Project</h2>
           <p>A 1200 A, 600 VAC motor control center designed in EPLAN Electric P8. The lineup runs 2 × 30 mm horizontal main busbars with RiLineX vertical distribution feeding ABB drives and soft starters.</p>
           <p>It was designed to a 65 K temperature rise and a 65 kA short-circuit current rating. I stayed with it through the build, supporting the shop floor as the sections were assembled.</p>
-          <p>The 3D model above is the real export from the design. Switch the front doors, rear covers, side walls and roof plates off to see the drives, the starters and the busbar inside.</p>
+          <p>The 3D model above is the real export from the design. Switch the doors, side walls and roof plates off to see the drives, the starters and the busbar inside.</p>
         </div>
         <div class="pp-stack">
           <h2 class="pp-section-title">Tech Stack</h2>
@@ -104,7 +103,7 @@
       document.getElementById('v-start').remove();
       const v = await import('./viewer.js');
       v.start();
-      for (const [id,name] of [['t-doors','doors'],['t-covers','covers'],['t-walls','walls'],['t-roof','roof']])
+      for (const [id,name] of [['t-doors','doors'],['t-walls','walls'],['t-roof','roof']])
         document.getElementById(id).addEventListener('change', e => v.toggle(name, e.target.checked));
       document.getElementById('t-reset').addEventListener('click', () => v.reset());
     }, {once:true});
