@@ -254,3 +254,12 @@ a.exp-co:hover{color:var(--accent);}
   .contact-actions{flex-direction:column;}
   .footer{flex-direction:column;gap:0.4rem;text-align:center;}
 }
+
+/* A project whose drawings and model are not published yet: the note that
+   stands where the gallery normally goes, and the line under the write-up. */
+.pp-pending{display:flex;align-items:center;justify-content:center;text-align:center;
+  min-height:220px;margin-bottom:2rem;padding:2rem 1.5rem;border-radius:4px;
+  border:1px dashed var(--border2);background:var(--bg2);}
+.pp-pending p{max-width:34ch;margin:0;color:var(--fg3);font-family:var(--ff-mono);
+  font-size:0.68rem;line-height:1.9;letter-spacing:0.03em;}
+.pp-placeholder{font-family:var(--ff-mono);font-size:0.6rem;color:var(--fg3);letter-spacing:0.04em;}
